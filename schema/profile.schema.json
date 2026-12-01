@@ -3,9 +3,10 @@
   "title": "Profile",
   "type": "object",
   "additionalProperties": false,
-  "required": ["name", "location", "work_mode", "timezone", "contact", "links", "languages"],
+  "required": ["name", "tagline", "location", "work_mode", "timezone", "contact", "links", "languages"],
   "properties": {
     "name": { "type": "string", "minLength": 1 },
+    "tagline": { "type": "string", "minLength": 1, "maxLength": 60 },
     "location": { "type": "string", "minLength": 1 },
     "work_mode": { "enum": ["Remote", "Hybrid", "On-site"] },
     "timezone": { "type": "string", "pattern": "UTC[+-]\\d{2}:\\d{2}" },

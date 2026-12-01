@@ -4,7 +4,7 @@
 
 NODE_IMAGE := node:26.13.1-alpine
 TTY := $(shell [ -t 0 ] && echo -it)
-NODE := docker run --rm $(TTY) --init --user $(shell id -u):$(shell id -g) -e HOME=/tmp \
+NODE := docker run --rm $(TTY) --init --user $(shell id -u):$(shell id -g) -e HOME=/tmp -e SITE_URL -e BASE_PATH \
 	-v $(CURDIR):/app -w /app/site $(NODE_IMAGE)
 
 TYPST_IMAGE := ghcr.io/typst/typst:0.15.1

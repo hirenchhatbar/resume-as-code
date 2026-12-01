@@ -3,6 +3,7 @@
 # Headline and summary are NOT here; each variant sets them.
 
 name: Hiren Chhatbar
+tagline: Software Engineer  # website title and description; resumes use their own headline
 location: Rajkot, India
 work_mode: Remote
 timezone: IST (UTC+05:30)
@@ -12,6 +13,7 @@ contact:
   # Phone is NOT here: it lives in the git-ignored .env (PHONE=...) and reaches PDFs only.
 
 links:
+  - { label: Website, url: "https://hirenchhatbar.github.io" }
   - { label: LinkedIn, url: "https://www.linkedin.com/in/hirenchhatbar" }
   - { label: GitHub, url: "https://github.com/hirenchhatbar" }
   - { label: GitLab, url: "https://gitlab.com/hirenchhatbar" }

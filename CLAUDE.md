@@ -5,6 +5,8 @@ Resumes (Typst PDF) and a personal website (Astro) built from one source of YAML
 
 Owner brief (objective, target roles, evidence notes): @data/brief.md
 
+Website rules (structure, SEO, privacy): @site/CLAUDE.md
+
 ## Objective
 
 Build the owner's resumes from one source of data. Each resume must be:
