@@ -4,3 +4,4 @@ site/dist/
 site/.astro/
 .env
 raw/
+site/public/og.png

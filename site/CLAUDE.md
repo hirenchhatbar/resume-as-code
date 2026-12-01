@@ -10,9 +10,11 @@ src/content.config.ts   Collections + zod schemas. Lists only the fields the sit
 src/layouts/Base.astro  Shared <head> (all SEO tags), theme toggle, global styles.
 src/pages/index.astro   Home page. Builds title, description and JSON-LD from data.
 src/pages/404.astro     Not-found page (noindex). GitHub Pages serves it for unknown paths.
-src/pages/robots.txt.ts Allows all crawlers, points to the sitemap.
-src/pages/sitemap.xml.ts Sitemap. The page list is written by hand.
+src/pages/robots.txt.ts Allows all crawlers, points to sitemap-index.xml.
 public/favicon.svg      Section sign (§) icon, follows light and dark theme.
+og.typ                  Open Graph image (1200x630) from data. `make og` writes
+                        public/og.png (git-ignored; CI builds it before `npm run build`).
+astro.config.mjs        @astrojs/sitemap builds sitemap-index.xml from all pages.
 ```
 
 ## SEO rules (every page)
@@ -23,7 +25,10 @@ public/favicon.svg      Section sign (§) icon, follows light and dark theme.
 - Canonical URL, Open Graph and Twitter tags come from `Base.astro`. Do not repeat them in pages.
 - Pages that must not be indexed (404, drafts) pass `noindex`. They get no canonical and no
   `og:url`, and they are not in the sitemap.
-- Add every new indexable page to `pages` in `src/pages/sitemap.xml.ts`.
+- The sitemap lists every page automatically (404 excluded). A new noindex page must also be
+  excluded with the `filter` option of `sitemap()` in `astro.config.mjs`.
+- Every page shares the Open Graph image `og.png` (1200x630, `summary_large_image`). Keep its
+  text built from `data/`; rebuild with `make og` after changing name, tagline or location.
 - Structured data: the home page has a `ProfilePage` with a `Person` (schema.org) built from
   `data/profile.yaml`. Keep it true to the data. Never add facts that are not in `data/`.
 - `sameAs` lists only the owner's other profiles, never this website itself.
@@ -48,4 +53,5 @@ SITE_URL=https://<owner>.github.io make build   # or: make build (localhost URLs
 ```
 
 Then check `site/dist/`: `index.html` has a canonical link and JSON-LD, `404.html` has
-`noindex`, `robots.txt` points to `sitemap.xml`, and no file contains the phone number.
+`noindex`, `robots.txt` points to `sitemap-index.xml`, `og.png` is 1200x630, and no file
+contains the phone number.

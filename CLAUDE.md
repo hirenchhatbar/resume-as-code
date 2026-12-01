@@ -42,6 +42,7 @@ make resume V=<variant>         # build one variant (file name in resume/variant
 make resume-watch V=<variant>   # rebuild one PDF on save
 make install                    # install site dependencies
 make dev                        # dev server on http://localhost:4321
+make og                         # Open Graph image site/public/og.png (build and dev run it)
 make build                      # static site into site/dist
 make preview                    # serve the built site
 make validate                   # check data/*.yaml against schema/*.schema.json

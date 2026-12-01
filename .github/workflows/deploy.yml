@@ -31,6 +31,7 @@ jobs:
           node-version: 26.13.1
           cache: npm
           cache-dependency-path: site/package-lock.json
+      - run: make og
       - run: npm ci
         working-directory: site
       - run: npm run build
