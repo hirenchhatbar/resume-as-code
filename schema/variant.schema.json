@@ -4,7 +4,7 @@
   "description": "Validates resume/variants/*.yaml. A variant selects and orders data; it never rewrites a fixed fact.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["headline", "summary", "skills", "experience"],
+  "required": ["headline", "summary", "skills", "experience", "projects"],
   "properties": {
     "headline": { "type": "string", "minLength": 1, "maxLength": 70 },
     "skills": {
@@ -33,6 +33,25 @@
       "minItems": 1,
       "uniqueItems": true,
       "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+    },
+    "projects": {
+      "description": "Projects from data/projects.yaml, in display order. A project id shows the full stack; {id, only} shows the listed stack items, in that order. Unlisted projects do not show.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "oneOf": [
+          { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "only"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+              "only": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+            }
+          }
+        ]
+      }
     },
     "summary": {
       "type": "array",

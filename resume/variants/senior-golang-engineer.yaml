@@ -23,3 +23,7 @@ experience:
   - wg-standards
   - am-classifieds
   - ace-php
+projects:
+  - { id: rcp, only: [gRPC, GraphQL, Redis] }
+  - access-signon
+  - hubspotter

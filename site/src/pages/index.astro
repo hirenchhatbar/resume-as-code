@@ -7,6 +7,12 @@ if (!entry) throw new Error('data/profile.yaml did not load');
 const p = entry.data;
 const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
 const jobs = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const repos = (await getCollection('openSource')).sort((a, b) => a.data.order - b.data.order);
+const eduEntry = await getEntry('education', 'education');
+if (!eduEntry) throw new Error('data/education.yaml did not load (new collection? restart the dev server)');
+const edu = eduEntry.data;
+const company = (id: string) => jobs.find((j) => j.id === id)!.data.company;
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const fmt = (d?: string) => (d ? `${months[Number(d.slice(5)) - 1]} ${d.slice(0, 4)}` : 'Present');
 
@@ -33,7 +39,7 @@ const jsonLd = {
 };
 
 const date = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
-const sections = ['Summary', 'Technical Skills', 'Professional Experience', 'Contact', 'Languages'];
+const sections = ['Summary', 'Technical Skills', 'Professional Experience', 'Projects', 'Open Source', 'Education', 'Certifications', 'Contact', 'Languages'];
 ---
 
 <Base title={title} description={description} jsonLd={jsonLd}>
@@ -87,7 +93,48 @@ const sections = ['Summary', 'Technical Skills', 'Professional Experience', 'Con
   </section>
 
   <section id="section-4">
-    <h2>4. Contact</h2>
+    <h2>4. Projects</h2>
+    {projects.map((x) => (
+      <article>
+        <h3>{x.data.name}</h3>
+        <p class="job">{company(x.data.job.id)}</p>
+        <p>{x.data.description}</p>
+        <p>Stack: {x.data.stack.join(', ')}</p>
+      </article>
+    ))}
+  </section>
+
+  <section id="section-5">
+    <h2>5. Open Source</h2>
+    {repos.map((r) => (
+      <article>
+        <h3>{r.data.name}</h3>
+        <p class="job"><a href={r.data.url}>{r.data.url.replace(/^https:\/\//, '')}</a></p>
+        <p>{r.data.description}</p>
+        <p>Stack: {r.data.stack.join(', ')}</p>
+      </article>
+    ))}
+  </section>
+
+  <section id="section-6">
+    <h2>6. Education</h2>
+    {edu.degrees.map((d) => (
+      <article>
+        <h3>{d.degree}</h3>
+        <p class="job">{d.school}, {d.location} | {d.start} – {d.end}</p>
+      </article>
+    ))}
+  </section>
+
+  <section id="section-7">
+    <h2>7. Certifications</h2>
+    <ul>
+      {edu.certifications.map((c) => <li>{c.name}{c.year && ` (${c.year})`}</li>)}
+    </ul>
+  </section>
+
+  <section id="section-8">
+    <h2>8. Contact</h2>
     <dl>
       <dt>Email</dt>
       <dd><a href={`mailto:${p.contact.email}`}>{p.contact.email}</a></dd>
@@ -100,8 +147,8 @@ const sections = ['Summary', 'Technical Skills', 'Professional Experience', 'Con
     </dl>
   </section>
 
-  <section id="section-5">
-    <h2>5. Languages</h2>
+  <section id="section-9">
+    <h2>9. Languages</h2>
     <dl>
       {p.languages.map((l) => (
         <>

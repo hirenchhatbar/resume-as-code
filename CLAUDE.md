@@ -57,10 +57,12 @@ Zod drops every other field, so private values never reach the website. Keep it 
 1. Header: name, location, work mode, timezone, contact, links (`data/profile.yaml`)
 2. Summary: headline + 3 lines, chosen per variant
 3. Technical Skills: grouped (`data/skills.yaml`)
-4. Professional Experience: employer work, including employer projects (`data/experience.yaml`)
-5. Open Source: the owner's own public repos only (`data/open-source.yaml`)
-6. Education / Certifications
-7. Languages (`data/profile.yaml`)
+4. Professional Experience: employer work (`data/experience.yaml`)
+5. Projects: employer projects, linked to a job by its `id` (`data/projects.yaml`)
+6. Open Source: the owner's own public repos only (`data/open-source.yaml`)
+7. Education: degrees (`data/education.yaml`)
+8. Certifications (`data/education.yaml`)
+9. Languages (`data/profile.yaml`)
 
 Not included: hobbies, "about me", tools lists, chat IDs (Skype etc.), raw IP links.
 
@@ -106,7 +108,9 @@ Not included: hobbies, "about me", tools lists, chat IDs (Skype etc.), raw IP li
   `Company, City, Country | dates`.
 - Phone in international format. File name: `<First>-<Last>-<Role>.pdf` (the Makefile
   builds it from `name` in `data/profile.yaml` and the variant file name).
-- Two pages at most for every variant.
+- Two pages at most for every variant. `resume/template.typ` fails the build on a third page.
+  To fit, remove or shorten bullets, projects or skills in the variant. Never shrink the font,
+  margins or spacing to fit.
 
 ### Data and privacy
 - Every data file has a schema, and every edit must pass `make validate`.

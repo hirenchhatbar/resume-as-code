@@ -29,3 +29,10 @@ experience:
   - am-classifieds
   - am-releases
   - ace-php
+projects:
+  - { id: rcp, only: [PHP 8, Slim] }
+  - clearly-interiors
+  - yellowmeducation
+  - purooz
+  - care-preference-v1
+  - nettivuokraus

@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../schema/projects.schema.json
+# Employer projects, newest employer first. FIXED facts: identical in every variant and on the website.
+# `job` is a job id in data/experience.yaml (the employer). Work details stay in experience bullets.
+# Variants select and order projects by `id` (resume/variants/*.yaml, key `projects`).
+# `{ id, only: [...] }` shows a subset of the stack (never a new item), as for skills.
+# The website shows every project in this order.
+
+projects:
+  - id: rcp
+    name: Reseller Control Panel (RCP)
+    job: openprovider
+    description: Control panel where 6K+ resellers manage domains, DNS, SSL and email.
+    stack: [TypeScript, Node.js, GraphQL, gRPC, React, PHP 8, Slim, Redis, Playwright]
+  - id: openprovider-mcp
+    name: Openprovider MCP server (POC)
+    job: openprovider
+    description: MCP server that gives AI agents context on the Openprovider API, with quality gates on AI-written code.
+    stack: [PHP 8.5, MCP, Guzzle, Gemini CLI, PHPStan, PHPUnit, php-cs-fixer, Rector]
+  - id: access-signon
+    name: access-signon
+    job: openprovider
+    description: Added 2FA by email to the Go authentication service and its gateway, with OTP over RabbitMQ, resend and backup codes.
+    stack: [Go, gRPC, gRPC-Gateway, PostgreSQL, RabbitMQ, SQLBoiler, Goose]
+  - id: hubspotter
+    name: hubspotter
+    job: openprovider
+    description: Extended the Go service that updates HubSpot CRM from service events to sync all reseller contact and company fields.
+    stack: [Go, RabbitMQ, GORM, HubSpot CRM]
+  - id: care-preference-v2
+    name: Care Preference v2.0
+    job: weignyte
+    description: Platform for UK care providers to manage staff, training, rotas, service users and incidents.
+    stack: [Node.js, Express, React, Vite, MariaDB, Nginx]
+  - id: clearly-interiors
+    name: Clearly Interiors
+    job: weignyte
+    description: Job-management app (jobs, appointments, HR, reports) that runs as SaaS for many customers from one code base.
+    stack: [Symfony 5, Doctrine ORM, MariaDB, Nginx, Bootstrap 5, Webpack]
+  - id: yellowmeducation
+    name: YellowMeducation
+    job: weignyte
+    description: FRCEM exam-prep platform with revision sessions, mock exams, subscriptions and progress statistics.
+    stack: [Symfony 6, Doctrine ORM, Elasticsearch, Stripe, Twig, MariaDB]
+  - id: purooz
+    name: Purooz
+    job: weignyte
+    description: SaaS real-estate portal where dealers post properties and buyers search them by location and send enquiries.
+    stack: [Symfony, Doctrine ORM, Elasticsearch, MariaDB, Bootstrap 5]
+  - id: care-preference-v1
+    name: Care Preference v1.0
+    job: weignyte
+    description: Added service-user reviews, competency management and a policies file manager to the live care platform.
+    stack: [Symfony 2.8, Doctrine ORM, MariaDB, Nginx]
+  - id: nettivuokraus
+    name: Nettivuokraus
+    job: almighty
+    description: Rental marketplace in Finland with availability calendars synced to Elasticsearch and ad imports from JSON, XML and CSV.
+    stack: [Symfony 3, Doctrine ORM, Elasticsearch, Redis, MariaDB, AWS S3, Jenkins, Docker]

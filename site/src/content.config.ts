@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { load } from 'js-yaml';
@@ -47,4 +47,37 @@ const experience = defineCollection({
   }),
 });
 
-export const collections = { profile, skills, experience };
+// projects.yaml: each project becomes one entry; `job` must be a job id in experience.yaml.
+const projects = defineCollection({
+  loader: file('../data/projects.yaml', {
+    parser: (text) => (load(text) as { projects: object[] }).projects.map((x, order) => ({ ...x, order })),
+  }),
+  schema: z.object({
+    order: z.number(),
+    name: z.string(),
+    job: reference('experience'),
+    description: z.string(),
+    stack: z.array(z.string()),
+  }),
+});
+
+// open-source.yaml: the owner's own public repositories.
+const openSource = defineCollection({
+  loader: file('../data/open-source.yaml', {
+    parser: (text) => (load(text) as { repos: object[] }).repos.map((r, order) => ({ ...r, order })),
+  }),
+  schema: z.object({ order: z.number(), name: z.string(), url: z.url(), description: z.string(), stack: z.array(z.string()) }),
+});
+
+// education.yaml: one object with two lists, wrapped as a single entry with id "education".
+const education = defineCollection({
+  loader: file('../data/education.yaml', {
+    parser: (text) => [{ id: 'education', ...(load(text) as object) }],
+  }),
+  schema: z.object({
+    degrees: z.array(z.object({ degree: z.string(), school: z.string(), location: z.string(), start: z.number(), end: z.number() })),
+    certifications: z.array(z.object({ name: z.string(), year: z.number().optional() })),
+  }),
+});
+
+export const collections = { profile, skills, experience, projects, openSource, education };

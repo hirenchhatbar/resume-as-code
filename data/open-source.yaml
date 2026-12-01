@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../schema/open-source.schema.json
+# The owner's own public repositories only. No forks, no empty repos.
+# Every resume variant and the website show all of them, in this order.
+
+repos:
+  - id: cade
+    name: cade
+    url: https://github.com/hirenchhatbar/cade
+    description: Terminal ADE for Claude Code that shows projects and sessions as a tree beside the real claude CLI.
+    stack: [Go, Vaxis (TUI), Docker, Make]

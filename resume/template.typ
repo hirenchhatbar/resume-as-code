@@ -63,5 +63,53 @@
   #list(..bs.map(b => b.text))
 ]
 
+#let projects = yaml("/data/projects.yaml").projects
+#if variant.projects.len() > 0 [
+  == Projects
+  // Each entry: a project id (full stack) or (id: ..., only: [...]) (a stack subset, never a new item).
+  #for e in variant.projects [
+    #let id = if type(e) == str { e } else { e.id }
+    #let x = projects.find(x => x.id == id)
+    #assert(x != none, message: "unknown project in variant: " + id)
+    #let stack = if type(e) == str { x.stack } else { e.only }
+    #for i in stack { assert(i in x.stack, message: "stack item not in project " + id + ": " + i) }
+    #let j = jobs.find(j => j.id == x.job)
+    #assert(j != none, message: "unknown job in project " + id + ": " + x.job)
+    #block(above: 0.8em, below: 0.8em)[
+      *#x.name* – #j.company \
+      #x.description \
+      _Stack:_ #stack.join(", ")
+    ]
+  ]
+]
+
+== Open Source
+#for r in yaml("/data/open-source.yaml").repos [
+  #block(above: 0.8em, below: 0.8em)[
+    *#r.name* – #link(r.url)[#strip(r.url)] \
+    #r.description \
+    _Stack:_ #r.stack.join(", ")
+  ]
+]
+
+#let edu = yaml("/data/education.yaml")
+== Education
+#for d in edu.degrees [
+  #block(above: 0.8em, below: 0.8em)[
+    *#d.degree* \
+    #d.school, #d.location | #d.start – #d.end
+  ]
+]
+#if edu.certifications.len() > 0 [
+  == Certifications
+  #list(..edu.certifications.map(c => [#c.name#if "year" in c [ (#c.year)]]))
+]
+
 == Languages
 #p.languages.map(l => l.name + " (" + l.level + ")").join(" · ")
+
+// Two pages at most (CLAUDE.md, Format). The build fails instead of writing a longer PDF.
+#context {
+  let n = counter(page).final().first()
+  assert(n <= 2, message: "resume has " + str(n) + " pages, max 2: remove bullets or projects in the variant")
+}

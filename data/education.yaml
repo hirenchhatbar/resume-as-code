@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schema/education.schema.json
+# FIXED facts: every resume variant and the website show all of them, in this order.
+
+degrees:
+  - id: bcom
+    degree: Bachelor of Commerce (B.Com)
+    school: K.K. Parekh Commerce College
+    location: Amreli, India
+    start: 2004
+    end: 2006
+
+certifications:
+  - id: doeacc-o-level
+    name: DOEACC 'O' Level
+    year: 2008

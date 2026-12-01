@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Education",
+  "description": "Validates data/education.yaml. Degrees and certifications.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["degrees", "certifications"],
+  "properties": {
+    "degrees": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "degree", "school", "location", "start", "end"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "degree": { "type": "string", "minLength": 1 },
+          "school": { "type": "string", "minLength": 1 },
+          "location": { "type": "string", "minLength": 1 },
+          "start": { "type": "integer", "minimum": 1950 },
+          "end": { "type": "integer", "minimum": 1950 }
+        }
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "name": { "type": "string", "minLength": 1 },
+          "year": { "type": "integer", "minimum": 1950 }
+        }
+      }
+    }
+  }
+}
