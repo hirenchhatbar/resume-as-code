@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../schema/variant.schema.json
+headline: Forward Deployed Engineer – Backend and Integrations
+summary:
+  - Turns reseller problems into product changes on a B2B domain platform with 6K+ resellers.
+  - Diagnoses production issues, such as stuck sign-ups and bad SSL vendor data, and ships fixes that restore onboarding.
+  - Connects vendor APIs (Sectigo, Mailcow) and builds end-to-end features in PHP, Go, TypeScript and React.
+skills:
+  - { id: ai, only: [Claude Code] }
+  - ai-apps
+  - { id: programming, only: [PHP 8, Go, TypeScript] }
+  - { id: backend, only: [Symfony, Slim, REST, Swagger, gRPC, GraphQL] }
+  - { id: frontend, only: [React] }
+  - { id: data, only: [MySQL, PostgreSQL] }
+  - { id: caching, only: [Redis, In-memory cache] }
+  - { id: devops, only: [Docker, Kubernetes (deployments, pods, services), Argo CD] }
+experience:
+  - op-prod-fixes
+  - op-vendor-apis
+  - op-rcp-ui
+  - op-php-services
+  - op-go-identity
+  - op-lead
+  - wg-saas
+  - wg-stripe
+  - wg-care-arch
+  - wg-standards
+  - am-classifieds
+  - am-releases
+  - ace-php

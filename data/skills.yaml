@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../schema/skills.schema.json
+# FIXED facts: the owner's word is final.
+# Variants select and order groups by `id` (resume/variants/*.yaml, key `skills`).
+# The website shows every group in this order.
+
+groups:
+  - id: ai
+    name: AI-Assisted Development
+    items: [Claude Code, Gemini CLI, Ollama, Loop engineering, Harness engineering, ADLC, ADE tooling, Agent rules (CLAUDE.md, AGENTS.md), Quality gates on AI-written code]
+
+  - id: ai-apps
+    name: AI Application Development
+    items: [MCP (Model Context Protocol) servers, Chatbot API integration]
+
+  - id: programming
+    name: Programming
+    items: [PHP 8, Go, TypeScript, JavaScript (Node.js), SQL, Bash]
+
+  - id: backend
+    name: Backend
+    items: [Symfony, Slim, Laravel, Doctrine ORM, Express, REST, GraphQL, gRPC, Protocol Buffers, Swagger]
+
+  - id: frontend
+    name: Frontend
+    items: [React, Vite, urql, Twig, SCSS]
+
+  - id: data
+    name: Data and Messaging
+    items: [MySQL, MariaDB, PostgreSQL, Elasticsearch, RabbitMQ]
+
+  - id: caching
+    name: Caching
+    items: [Redis, Memcached, In-memory cache]
+
+  - id: testing
+    name: Testing and Code Quality
+    items: [PHPUnit, Pest, Jest, Vitest, Playwright, PHPStan, Rector, php-cs-fixer]
+
+  - id: devops
+    name: DevOps and Cloud
+    # Kubernetes: works with pods, services and deployments; does not create clusters.
+    items: [Docker, Docker Compose, Kubernetes (deployments, pods, services), Argo CD, GitHub Actions, Jenkins, GCP (GKE), AWS (S3), Nginx, Linux, Git]
+
+  - id: practices
+    name: Practices
+    items: [ISO 27001, Scrum, Kanban, Code review, SOLID]

@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../schema/variant.schema.json
+headline: Senior Backend Engineer – PHP, Go, TypeScript
+summary:
+  - Builds backend services in PHP, Go and Node.js at Openprovider, a B2B domain registrar with 6K+ resellers and 5M+ domains.
+  - Built a TypeScript GraphQL BFF over gRPC microservices, with Redis caching and rate limits.
+  - Verifies AI-assisted code before merge, with quality gates (PHPStan, PHPUnit, Rector) and agent rules.
+skills:
+  - { id: ai, only: [Claude Code, Quality gates on AI-written code] }
+  - ai-apps
+  - { id: programming, only: [PHP 8, Go, TypeScript, SQL] }
+  - { id: backend, only: [Symfony, Slim, Doctrine ORM, REST, GraphQL, gRPC, Swagger] }
+  - { id: data, only: [MySQL, PostgreSQL, Elasticsearch, RabbitMQ] }
+  - caching
+  - { id: testing, only: [PHPUnit, PHPStan, Jest] }
+  - { id: devops, only: [Docker, Kubernetes (deployments, pods, services), Argo CD, GitHub Actions, GCP (GKE)] }
+experience:
+  - op-lead
+  - op-bff
+  - op-go-identity
+  - op-php-services
+  - op-vendor-apis
+  - op-prod-fixes
+  - op-mcp-poc
+  - wg-saas
+  - wg-elasticsearch
+  - wg-acl
+  - wg-stripe
+  - wg-standards
+  - am-classifieds
+  - am-releases
+  - ace-php

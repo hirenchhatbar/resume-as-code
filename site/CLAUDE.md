@@ -40,6 +40,11 @@ astro.config.mjs        @astrojs/sitemap builds sitemap-index.xml from all pages
 - Performance: no web fonts, no client frameworks, no external scripts or trackers. CSS stays
   inline. Only the small theme scripts run on the client.
 
+## Sync with the resume
+
+The website shows the same sections and facts as the PDF resumes. See "Resume and website sync"
+in the root `CLAUDE.md`. A new resume section needs a new numbered section here, and the reverse.
+
 ## Privacy
 
 - `content.config.ts` lists only public fields. Zod drops every other field, so private values

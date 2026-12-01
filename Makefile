@@ -10,7 +10,8 @@ NODE := docker run --rm $(TTY) --init --user $(shell id -u):$(shell id -g) -e HO
 TYPST_IMAGE := ghcr.io/typst/typst:0.15.1
 TYPST := docker run --rm $(TTY) --init --user $(shell id -u):$(shell id -g) \
 	-v $(CURDIR):/app -w /app $(TYPST_IMAGE)
-TYPST_INPUTS := $(if $(PHONE),--input "phone=$(PHONE)")
+# FONT: font family from resume/fonts/ (for example FONT="IBM Plex Sans"). Empty: Typst default.
+TYPST_INPUTS := --font-path /app/resume/fonts $(if $(PHONE),--input "phone=$(PHONE)") $(if $(FONT),--input "font=$(FONT)")
 # Owner name from data/profile.yaml: "Jane Doe" -> Jane-Doe
 OWNER := $(shell sed -n "s/^name: *//p" data/profile.yaml | tr " " "-")
 # Variant file name -> PDF name: senior-golang-engineer -> $(OWNER)-Senior-Golang-Engineer.pdf
@@ -40,14 +41,15 @@ preview: build ## Serve the built site on http://localhost:4321
 	docker run --rm $(TTY) --init --user $(shell id -u):$(shell id -g) -e HOME=/tmp \
 		-v $(CURDIR):/app -w /app/site -p 4321:4321 $(NODE_IMAGE) npm run preview
 
-validate: ## Validate data/*.yaml against schema/*.schema.json
-	@for f in data/*.yaml; do s="schema/$$(basename "$$f" .yaml).schema.json"; \
+validate: ## Validate data/*.yaml and resume/variants/*.yaml against schema/*.schema.json
+	@for f in data/*.yaml resume/variants/*.yaml; do s="schema/$$(basename "$$f" .yaml).schema.json"; \
+	case "$$f" in resume/variants/*) s=schema/variant.schema.json;; esac; \
 	python3 -I -c "import sys,yaml,json,jsonschema; jsonschema.validate(yaml.safe_load(open(sys.argv[1])), json.load(open(sys.argv[2]))); print('valid', sys.argv[1])" "$$f" "$$s" || exit 1; done
 
 shell: ## Open a shell in the Node container
 	$(NODE) sh
 
-resume: ## Build PDF resumes into resume/out (all variants, or V=<variant>)
+resume: ## Build PDF resumes into resume/out (all variants, or V=<variant>; optional FONT="<family>")
 	@test -n "$(or $(V),$(VARIANTS))" || { echo "No variants in resume/variants/"; exit 1; }
 	@mkdir -p resume/out
 	@for v in $(or $(V),$(VARIANTS)); do \

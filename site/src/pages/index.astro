@@ -1,10 +1,14 @@
 ---
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
 const entry = await getEntry('profile', 'profile');
 if (!entry) throw new Error('data/profile.yaml did not load');
 const p = entry.data;
+const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
+const jobs = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmt = (d?: string) => (d ? `${months[Number(d.slice(5)) - 1]} ${d.slice(0, 4)}` : 'Present');
 
 const title = `${p.name} – ${p.tagline}`;
 const description = `${p.name}, ${p.tagline.toLowerCase()} in ${p.location}. Open to ${p.work_mode.toLowerCase()} work, ${p.timezone}.`;
@@ -29,7 +33,7 @@ const jsonLd = {
 };
 
 const date = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
-const sections = ['Contact', 'Languages'];
+const sections = ['Summary', 'Technical Skills', 'Professional Experience', 'Contact', 'Languages'];
 ---
 
 <Base title={title} description={description} jsonLd={jsonLd}>
@@ -49,7 +53,41 @@ const sections = ['Contact', 'Languages'];
   </nav>
 
   <section id="section-1">
-    <h2>1. Contact</h2>
+    <h2>1. Summary</h2>
+    <p>{p.summary.join(' ')}</p>
+  </section>
+
+  <section id="section-2">
+    <h2>2. Technical Skills</h2>
+    <dl>
+      {skills.map((s) => (
+        <>
+          <dt>{s.data.name}</dt>
+          <dd>{s.data.items.join(', ')}</dd>
+        </>
+      ))}
+    </dl>
+  </section>
+
+  <section id="section-3">
+    <h2>3. Professional Experience</h2>
+    {jobs.map((j) => (
+      <article>
+        {j.data.roles.map((r) => (
+          <>
+            <h3>{r.title}</h3>
+            <p class="job">{j.data.company}, {j.data.location} | {fmt(r.start)} – {fmt(r.end)}</p>
+          </>
+        ))}
+        <ul>
+          {j.data.bullets.map((b) => <li>{b.text}</li>)}
+        </ul>
+      </article>
+    ))}
+  </section>
+
+  <section id="section-4">
+    <h2>4. Contact</h2>
     <dl>
       <dt>Email</dt>
       <dd><a href={`mailto:${p.contact.email}`}>{p.contact.email}</a></dd>
@@ -62,8 +100,8 @@ const sections = ['Contact', 'Languages'];
     </dl>
   </section>
 
-  <section id="section-2">
-    <h2>2. Languages</h2>
+  <section id="section-5">
+    <h2>5. Languages</h2>
     <dl>
       {p.languages.map((l) => (
         <>

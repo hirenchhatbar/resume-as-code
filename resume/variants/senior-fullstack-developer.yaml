@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../schema/variant.schema.json
+headline: Senior Full Stack Developer – React, TypeScript, PHP, Go
+summary:
+  - Builds the new Reseller Control Panel at Openprovider, a React and TypeScript UI on a Node.js GraphQL API.
+  - Shipped reseller onboarding, pricing, membership and sandbox pages end to end, with Playwright e2e tests.
+  - Writes PHP and Go backend services; earlier built React and Express apps for UK healthcare.
+skills:
+  - { id: ai, only: [Claude Code, Quality gates on AI-written code] }
+  - ai-apps
+  - { id: programming, only: [TypeScript, JavaScript (Node.js), PHP 8, Go] }
+  - { id: frontend, only: [React, Vite, urql, SCSS] }
+  - { id: backend, only: [Express, GraphQL, REST, Symfony, gRPC] }
+  - { id: testing, only: [Playwright, Vitest, Jest, PHPUnit] }
+  - { id: data, only: [MySQL, PostgreSQL] }
+  - { id: caching, only: [Redis, In-memory cache] }
+  - { id: devops, only: [Docker, GitHub Actions, Argo CD] }
+experience:
+  - op-rcp-ui
+  - op-bff
+  - op-lead
+  - op-php-services
+  - op-go-identity
+  - wg-care-arch
+  - wg-care-auth
+  - wg-saas
+  - wg-stripe
+  - wg-standards
+  - am-classifieds
+  - ace-php

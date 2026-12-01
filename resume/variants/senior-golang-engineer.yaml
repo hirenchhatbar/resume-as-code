@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../schema/variant.schema.json
+headline: Senior Golang Engineer – Backend Services, gRPC
+summary:
+  - Builds an identity-account microservice in Go that connects to PHP sign-up flows at Openprovider.
+  - Calls gRPC contracts across 15 service domains from a TypeScript GraphQL BFF.
+  - Writes Go tools in public (cade, hirectl), backed by 16 years of backend work.
+skills:
+  - { id: ai, only: [Claude Code, Quality gates on AI-written code] }
+  - ai-apps
+  - { id: programming, only: [Go] }
+  - { id: backend, only: [gRPC, Protocol Buffers] }
+  - { id: data, only: [PostgreSQL, MySQL, RabbitMQ] }
+  - { id: caching, only: [Redis, In-memory cache] }
+  - { id: devops, only: [Docker, Kubernetes (deployments, pods, services), Argo CD, GitHub Actions, GCP (GKE), Linux] }
+experience:
+  - op-go-identity
+  - op-bff
+  - op-lead
+  - op-prod-fixes
+  - op-agent-rules
+  - wg-saas
+  - wg-elasticsearch
+  - wg-standards
+  - am-classifieds
+  - ace-php

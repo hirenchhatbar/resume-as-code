@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../schema/variant.schema.json
+headline: Senior PHP Engineer – Symfony
+summary:
+  - Builds PHP 8 services for a reseller platform at Openprovider (domains, DNS, SSL, email), under ISO 27001.
+  - Led Symfony SaaS builds in healthcare, education, real estate and rentals, with Doctrine, Elasticsearch and Redis.
+  - Integrates vendor APIs (Sectigo, Mailcow) and repairs production data with tested PHP scripts.
+skills:
+  - { id: ai, only: [Claude Code, Gemini CLI, Quality gates on AI-written code] }
+  - ai-apps
+  - { id: programming, only: [PHP 8, SQL] }
+  - { id: backend, only: [Symfony, Slim, Laravel, Doctrine ORM, REST, Swagger] }
+  - { id: data, only: [MySQL, MariaDB, PostgreSQL, Elasticsearch, RabbitMQ] }
+  - caching
+  - { id: testing, only: [PHPUnit, Pest, PHPStan, Rector, php-cs-fixer] }
+  - { id: devops, only: [Docker, Kubernetes (deployments, pods, services), Argo CD, GitHub Actions, Jenkins, Nginx, Linux] }
+  - { id: practices, only: [ISO 27001, Code review, SOLID] }
+experience:
+  - op-php-services
+  - op-vendor-apis
+  - op-prod-fixes
+  - op-mcp-poc
+  - op-lead
+  - wg-saas
+  - wg-acl
+  - wg-elasticsearch
+  - wg-stripe
+  - wg-dtap
+  - wg-standards
+  - am-classifieds
+  - am-releases
+  - ace-php

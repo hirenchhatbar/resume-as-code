@@ -39,6 +39,7 @@ Typst 0.15.1 (`ghcr.io/typst/typst:0.15.1`) run in containers.
 make help                       # list targets
 make resume                     # build every variant into resume/out/
 make resume V=<variant>         # build one variant (file name in resume/variants/, no .yaml)
+make resume FONT="Inter"        # use a font from resume/fonts/ (Inter, IBM Plex Sans, Source Sans 3)
 make resume-watch V=<variant>   # rebuild one PDF on save
 make install                    # install site dependencies
 make dev                        # dev server on http://localhost:4321
@@ -71,9 +72,25 @@ Not included: hobbies, "about me", tools lists, chat IDs (Skype etc.), raw IP li
   It never rewrites a fact.
 - Do not invent numbers. Use a metric only when the owner supplied it. If a bullet needs a
   number that is missing, ask the owner.
-- Do not list a skill as a main skill without evidence (job work or a public repo).
+- The owner's word is final for skills. Do not check skills against code, resumes or other
+  sources, and do not add evidence notes for them.
 - Do not list forks or empty repos as the owner's work.
 - When a fact is unknown, ask the owner. Do not guess. Mark a pending value with `# TODO`.
+
+### Role focus
+- Each variant presents the owner as a specialist for its target role, not as a generalist.
+- The headline names the role and its main stack. The first summary line gives the strongest
+  evidence for that role.
+- Technical Skills: groups are by type (Programming, Backend, Frontend, Data, ...). Use
+  `{ id, only: [...] }` to show only the items that matter for the role, most relevant first.
+- Show only the languages and frameworks of the stacks that the headline names. A single-stack
+  role (for example Golang or PHP) shows no other stack (no PHP or Symfony on a Golang resume).
+- Add only the groups that support the role. Leave out the rest.
+- The AI groups come first in every variant and on the website, in this order: AI-Assisted
+  Development (`ai`), then AI Application Development (`ai-apps`). AI is the owner's niche
+  (see the brief).
+- Focus selects and orders data. It never adds a skill, a fact or a claim to fit a role.
+  If a role needs a fact that is missing, ask the owner.
 
 ### Writing
 - Each bullet uses the form: action verb + technology + result. One idea per bullet.
@@ -100,4 +117,21 @@ Not included: hobbies, "about me", tools lists, chat IDs (Skype etc.), raw IP li
   website. Never put them in `data/`, and never commit `.env`. The profile schema rejects a
   `phone` field in `data/profile.yaml`.
 - The resume and the website are separate products. They share data only.
-- Code is MIT-licensed. `data/` is personal data and is not covered by the license.
+- Code is MIT-licensed.
+
+### Resume and website sync
+- Keep the resume and the website in sync. A change to one is not done until the other matches.
+- Put every shared fact in `data/`. Both consumers read it from there. Never copy a fact into
+  `resume/template.typ`, `resume/variants/` or `site/src/`.
+- When you add, remove, rename or reorder a resume section, make the same change on the website
+  in the same commit (`schema/`, `site/src/content.config.ts`, `site/src/pages/index.astro`).
+  The reverse also applies.
+- Only these differ, on purpose:
+  - Per-role headline and summary (`resume/variants/`). The website uses the general `tagline`
+    and `summary` in `data/profile.yaml`.
+  - Private values (the phone number). They reach PDFs only.
+- When a variant summary changes a fact (a number, a technology, a claim), update the general
+  `summary` in `data/profile.yaml` too. Facts must agree everywhere.
+- After a change to `name`, `tagline` or `location`, run `make og`.
+- Before you finish, run `make validate`, `make resume` and `make build`. Then compare the
+  sections of one PDF with the sections in `site/dist/index.html`. `data/` is personal data and is not covered by the license.
