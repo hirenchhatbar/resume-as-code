@@ -1,0 +1,71 @@
+# Builds site/ and publishes it.
+# - Repo variable PAGES_REPO set (for example "owner/owner.github.io"): pushes the build to
+#   that repo's main branch, served at https://<owner>.github.io. Needs secret PAGES_DEPLOY_KEY
+#   (private SSH key; its public key is a write-enabled deploy key on PAGES_REPO).
+# - PAGES_REPO not set (for example a fresh fork): deploys to this repo's own Pages,
+#   served at https://<owner>.github.io/<repo>. Set Settings > Pages > Source to GitHub Actions.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://${{ github.repository_owner }}.github.io
+      BASE_PATH: ${{ vars.PAGES_REPO && '/' || format('/{0}', github.event.repository.name) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 26.13.1
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+        working-directory: site
+      - run: npm run build
+        working-directory: site
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: site/dist
+
+  publish-external:
+    if: vars.PAGES_REPO != ''
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: github-pages
+      - run: mkdir dist && tar -xf artifact.tar -C dist
+      - uses: peaceiris/actions-gh-pages@v4.1.0
+        with:
+          deploy_key: ${{ secrets.PAGES_DEPLOY_KEY }}
+          external_repository: ${{ vars.PAGES_REPO }}
+          publish_branch: main
+          publish_dir: ./dist
+          force_orphan: true
+
+  publish-pages:
+    if: vars.PAGES_REPO == ''
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5.0.1

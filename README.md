@@ -42,6 +42,20 @@ Docker and `make`. Node, Astro and Typst run in containers.
 
 Run `make help` to see all targets.
 
+## Host the website (GitHub Pages)
+
+Every push to `main` builds and publishes `site/` (`.github/workflows/deploy.yml`).
+
+- **Default** (no setup beyond Pages): in Settings > Pages, set Source to **GitHub Actions**.
+  The site is served at `https://<you>.github.io/<repo>/`.
+- **Root URL** `https://<you>.github.io`: create a public, empty repo `<you>.github.io`.
+  1. Run `ssh-keygen -t ed25519 -f pages-deploy -N ""`.
+  2. Add `pages-deploy.pub` to `<you>.github.io` as a deploy key with write access.
+  3. In this repo, add secret `PAGES_DEPLOY_KEY` (contents of `pages-deploy`) and variable
+     `PAGES_REPO` = `<you>/<you>.github.io`. Then delete both key files.
+  4. After the first deploy, set `<you>.github.io` Settings > Pages to deploy from branch
+     `main`, folder `/ (root)`.
+
 ## Layout
 
 ```
