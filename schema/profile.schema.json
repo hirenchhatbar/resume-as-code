@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "location", "work_mode", "timezone", "contact", "links", "languages"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "location": { "type": "string", "minLength": 1 },
+    "work_mode": { "enum": ["Remote", "Hybrid", "On-site"] },
+    "timezone": { "type": "string", "pattern": "UTC[+-]\\d{2}:\\d{2}" },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["email"],
+      "properties": {
+        "email": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "url"],
+        "properties": {
+          "label": { "type": "string" },
+          "url": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "level"],
+        "properties": {
+          "name": { "type": "string" },
+          "level": { "enum": ["A1", "A2", "B1", "B2", "C1", "C2", "Intermediate", "Fluent", "Native"] }
+        }
+      }
+    }
+  }
+}

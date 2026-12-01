@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema/profile.schema.json
+# FIXED facts: identical in every resume variant and on the website.
+# Headline and summary are NOT here; each variant sets them.
+
+name: Hiren Chhatbar
+location: Rajkot, India
+work_mode: Remote
+timezone: IST (UTC+05:30)
+
+contact:
+  email: hc.rajkot@gmail.com
+  # Phone is NOT here: it lives in the git-ignored .env (PHONE=...) and reaches PDFs only.
+
+links:
+  - { label: LinkedIn, url: "https://www.linkedin.com/in/hirenchhatbar" }
+  - { label: GitHub, url: "https://github.com/hirenchhatbar" }
+  - { label: GitLab, url: "https://gitlab.com/hirenchhatbar" }
+languages:
+  - { name: English, level: B2 }
+  - { name: Hindi, level: Intermediate }
+  - { name: Gujarati, level: Native }

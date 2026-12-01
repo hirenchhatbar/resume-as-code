@@ -1,0 +1,129 @@
+---
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('profile', 'profile');
+if (!entry) throw new Error('data/profile.yaml did not load');
+const p = entry.data;
+
+const date = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+const sections = ['Contact', 'Languages'];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{p.name}</title>
+    <meta name="description" content={`${p.name}: software engineer. ${p.location}, ${p.work_mode}.`} />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <main>
+      <header class="meta">
+        <div><span>{p.name}</span><span>{p.location}</span></div>
+        <div><span></span><span>{p.work_mode} · {p.timezone}</span></div>
+        <div><span></span><span>{date}</span></div>
+      </header>
+
+      <h1>{p.name}</h1>
+
+      <nav aria-label="Table of contents">
+        <h2>Table of Contents</h2>
+        <ol>
+          {sections.map((s, i) => <li><a href={`#section-${i + 1}`}>{i + 1}. {s}</a></li>)}
+        </ol>
+      </nav>
+
+      <section id="section-1">
+        <h2>1. Contact</h2>
+        <dl>
+          <dt>Email</dt>
+          <dd><a href={`mailto:${p.contact.email}`}>{p.contact.email}</a></dd>
+          {p.links.map((l) => (
+            <>
+              <dt>{l.label}</dt>
+              <dd><a href={l.url} rel="me">{l.url.replace(/^https:\/\/(www\.)?/, '')}</a></dd>
+            </>
+          ))}
+        </dl>
+      </section>
+
+      <section id="section-2">
+        <h2>2. Languages</h2>
+        <dl>
+          {p.languages.map((l) => (
+            <>
+              <dt>{l.name}</dt>
+              <dd>{l.level}</dd>
+            </>
+          ))}
+        </dl>
+      </section>
+
+      <footer>
+        <button type="button" id="theme">Toggle dark theme</button>
+      </footer>
+    </main>
+
+    <script is:inline>
+      document.getElementById('theme').addEventListener('click', () => {
+        const root = document.documentElement;
+        const dark = root.dataset.theme
+          ? root.dataset.theme === 'dark'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.theme = dark ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+      });
+    </script>
+
+    <style is:global>
+      :root {
+        --bg: #ffffff;
+        --fg: #1a1a1a;
+        --muted: #5c5c5c;
+        --link: #0b4fb3;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          --bg: #121212;
+          --fg: #e4e4e4;
+          --muted: #9a9a9a;
+          --link: #7fb0ff;
+        }
+      }
+      :root[data-theme='dark'] {
+        --bg: #121212;
+        --fg: #e4e4e4;
+        --muted: #9a9a9a;
+        --link: #7fb0ff;
+      }
+      html { background: var(--bg); color: var(--fg); }
+      body {
+        margin: 0;
+        font: 15px/1.5 ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+      }
+      main { max-width: 72ch; margin: 0 auto; padding: 2rem 16px 4rem; }
+      a { color: var(--link); }
+      .meta div { display: flex; justify-content: space-between; gap: 2ch; flex-wrap: wrap; }
+      .meta { color: var(--muted); }
+      h1 { font-size: 1em; text-align: center; margin: 3em 0; }
+      h2 { font-size: 1em; margin: 2.5em 0 1em; }
+      nav ol { list-style: none; padding-left: 3ch; margin: 0; }
+      dl { display: grid; grid-template-columns: 12ch 1fr; gap: 0.25em 2ch; margin: 0 0 0 3ch; }
+      dt { color: var(--muted); }
+      dd { margin: 0; overflow-wrap: anywhere; }
+      footer { margin-top: 4em; }
+      button {
+        font: inherit; color: var(--fg); background: none;
+        border: 1px solid var(--muted); padding: 0.25em 1ch; cursor: pointer;
+      }
+    </style>
+  </body>
+</html>
