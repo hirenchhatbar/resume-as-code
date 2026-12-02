@@ -64,7 +64,7 @@ Zod drops every other field, so private values never reach the website. Keep it 
 8. Certifications (`data/education.yaml`)
 9. Languages (`data/profile.yaml`)
 
-Not included: hobbies, "about me", tools lists, chat IDs (Skype etc.), raw IP links.
+Not included: hobbies, "about me", chat IDs (Skype etc.), raw IP links.
 
 ## Rules
 
@@ -87,7 +87,11 @@ Not included: hobbies, "about me", tools lists, chat IDs (Skype etc.), raw IP li
   `{ id, only: [...] }` to show only the items that matter for the role, most relevant first.
 - Show only the languages and frameworks of the stacks that the headline names. A single-stack
   role (for example Golang or PHP) shows no other stack (no PHP or Symfony on a Golang resume).
-- Add only the groups that support the role. Leave out the rest.
+- Shared groups appear in full in every variant, in this order: `ai`, `ai-apps`, then the
+  role groups, then `data`, `caching`, `devops`, `practices`, `environment`. Write each as a
+  bare id (no `only`).
+- Role groups (`programming`, `backend`, `frontend`, `testing`) change per role. Add only
+  the ones that support the role, and filter their items with `only`.
 - The AI groups come first in every variant and on the website, in this order: AI-Assisted
   Development (`ai`), then AI Application Development (`ai-apps`). AI is the owner's niche
   (see the brief).

@@ -10,7 +10,11 @@ skills:
   - { id: testing, only: [PHPStan, PHPUnit, Rector, php-cs-fixer, Playwright] }
   - { id: programming, only: [Go, PHP 8, TypeScript, Bash] }
   - { id: backend, only: [gRPC, GraphQL, Symfony] }
-  - { id: devops, only: [Docker, GitHub Actions, Linux] }
+  - data
+  - caching
+  - devops
+  - practices
+  - environment
 experience:
   - op-mcp-poc
   - op-agent-rules

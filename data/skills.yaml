@@ -6,11 +6,11 @@
 groups:
   - id: ai
     name: AI-Assisted Development
-    items: [Claude Code, Gemini CLI, Ollama, Loop engineering, Harness engineering, ADLC, ADE tooling, Agent rules (CLAUDE.md, AGENTS.md), Quality gates on AI-written code]
+    items: [Claude CLI, Loop engineering, Harness engineering, ADLC, ADE tooling, Agent rules (CLAUDE.md, AGENTS.md), Quality gates on AI-written code, Gemini CLI, Ollama]
 
   - id: ai-apps
     name: AI Application Development
-    items: [MCP (Model Context Protocol) servers, Chatbot API integration]
+    items: [MCP (Model Context Protocol) servers, Chatbot API integration, n8n]
 
   - id: programming
     name: Programming
@@ -18,7 +18,7 @@ groups:
 
   - id: backend
     name: Backend
-    items: [Symfony, Slim, Laravel, Doctrine ORM, Express, REST, GraphQL, gRPC, Protocol Buffers, Swagger]
+    items: [Symfony, Slim, Laravel, Doctrine ORM, Express, REST, GraphQL, gRPC, Protocol Buffers, OpenAPI (Swagger)]
 
   - id: frontend
     name: Frontend
@@ -44,3 +44,7 @@ groups:
   - id: practices
     name: Practices
     items: [ISO 27001, Scrum, Kanban, Code review, SOLID]
+
+  - id: environment
+    name: Development Environment
+    items: [Arch linux, Niri, foot, zsh, Neovim, Google chrome, cade]

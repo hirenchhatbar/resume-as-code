@@ -5,7 +5,7 @@ simple personal website (Astro) from the same data.
 
 - **One source of truth**: job titles and dates never drift between resume versions.
 - **Many variants**: each variant only selects and orders data blocks (for example
-  `senior-golang-engineer`, `senior-fullstack-developer`).
+  `senior-golang-engineer`, `senior-fullstack-engineer`).
 - **ATS-safe PDFs**: one column, real text, standard headings.
 - **Static website**: RFC-style page with light and dark theme. No server needed.
 - **Private by design**: your phone number stays in a git-ignored `.env` and appears in

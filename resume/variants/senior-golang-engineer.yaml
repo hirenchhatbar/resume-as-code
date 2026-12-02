@@ -5,13 +5,15 @@ summary:
   - Calls gRPC contracts across 15 service domains from a TypeScript GraphQL BFF.
   - Writes Go tools in public (cade, hirectl), backed by 16 years of backend work.
 skills:
-  - { id: ai, only: [Claude Code, Quality gates on AI-written code] }
+  - ai
   - ai-apps
   - { id: programming, only: [Go] }
   - { id: backend, only: [gRPC, Protocol Buffers] }
-  - { id: data, only: [PostgreSQL, MySQL, RabbitMQ] }
-  - { id: caching, only: [Redis, In-memory cache] }
-  - { id: devops, only: [Docker, Kubernetes (deployments, pods, services), Argo CD, GitHub Actions, GCP (GKE), Linux] }
+  - data
+  - caching
+  - devops
+  - practices
+  - environment
 experience:
   - op-go-identity
   - op-bff

@@ -8,10 +8,10 @@
 jobs:
   - id: openprovider
     company: Openprovider
-    location: Rajkot, India
+    location: Rotterdam, Netherlands (Remote)
     roles:
       - { title: Engineering Team Lead (RCP), start: 2025-08 }
-      - { title: Senior Backend Software Engineer, start: 2024-02, end: 2025-07 }
+      - { title: Senior Backend Engineer, start: 2024-02, end: 2025-07 }
     bullets:
       - id: op-lead
         text: Leads the Reseller Control Panel (RCP) team through technical decisions, code reviews and mentoring.
@@ -43,10 +43,10 @@ jobs:
 
   - id: weignyte
     company: Weignyte Limited
-    location: Rajkot, India
+    location: Liverpool, UK (Remote)
     roles:
-      - { title: Senior JavaScript/PHP Developer (Technical Lead), start: 2023-01, end: 2024-02 }
-      - { title: Senior Symfony/PHP Developer (Technical Lead), start: 2020-02, end: 2022-12 }
+      - { title: Senior JavaScript/PHP Engineer (Technical Lead), start: 2023-01, end: 2024-02 }
+      - { title: Senior Symfony/PHP Engineer (Technical Lead), start: 2020-02, end: 2022-12 }
     bullets:
       - id: wg-care-arch
         text: Designed the Express REST API and React UI architecture for Care Preference v2.0, a UK care-provider platform.
@@ -77,7 +77,7 @@ jobs:
     company: Almighty Software Pvt. Ltd.
     location: Rajkot, India
     roles:
-      - { title: Senior Symfony/PHP Developer, start: 2012-01, end: 2020-02 }
+      - { title: Senior Symfony/PHP Engineer, start: 2012-01, end: 2020-02 }
     bullets:
       - id: am-classifieds
         text: Built classified-marketplace solutions for clients on a proprietary Symfony and LEMP platform.
@@ -90,7 +90,7 @@ jobs:
     company: Ace Infoway Pvt. Ltd.
     location: Rajkot, India
     roles:
-      - { title: PHP Developer, start: 2010-01, end: 2011-12 }
+      - { title: PHP Engineer, start: 2010-01, end: 2011-12 }
     bullets:
       - id: ace-php
         text: Built web applications in core PHP and CMS websites on WordPress and Joomla.
