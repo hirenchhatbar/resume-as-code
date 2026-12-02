@@ -75,8 +75,8 @@ const education = defineCollection({
     parser: (text) => [{ id: 'education', ...(load(text) as object) }],
   }),
   schema: z.object({
-    degrees: z.array(z.object({ degree: z.string(), school: z.string(), location: z.string(), start: z.number(), end: z.number() })),
-    certifications: z.array(z.object({ name: z.string(), year: z.number().optional() })),
+    degrees: z.array(z.object({ degree: z.string(), school: z.string(), location: z.string(), start: month, end: month })),
+    certifications: z.array(z.object({ name: z.string(), date: month.optional() })),
   }),
 });
 

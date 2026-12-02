@@ -8,7 +8,7 @@ skills:
   - ai
   - ai-apps
   - { id: programming, only: [Go] }
-  - { id: backend, only: [gRPC, Protocol Buffers] }
+  - { id: backend, only: [gRPC, Protocol buffers] }
   - data
   - caching
   - devops

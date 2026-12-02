@@ -97,12 +97,12 @@
 #for d in edu.degrees [
   #block(above: 0.8em, below: 0.8em)[
     *#d.degree* \
-    #d.school, #d.location | #d.start – #d.end
+    #d.school, #d.location | #fmt(d.start) – #fmt(d.end)
   ]
 ]
 #if edu.certifications.len() > 0 [
   == Certifications
-  #list(..edu.certifications.map(c => [#c.name#if "year" in c [ (#c.year)]]))
+  #list(..edu.certifications.map(c => [#c.name#if "date" in c [ (#fmt(c.date))]]))
 ]
 
 == Languages

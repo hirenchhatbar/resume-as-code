@@ -17,8 +17,8 @@
           "degree": { "type": "string", "minLength": 1 },
           "school": { "type": "string", "minLength": 1 },
           "location": { "type": "string", "minLength": 1 },
-          "start": { "type": "integer", "minimum": 1950 },
-          "end": { "type": "integer", "minimum": 1950 }
+          "start": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$" },
+          "end": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$" }
         }
       }
     },
@@ -31,7 +31,7 @@
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
           "name": { "type": "string", "minLength": 1 },
-          "year": { "type": "integer", "minimum": 1950 }
+          "date": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$" }
         }
       }
     }

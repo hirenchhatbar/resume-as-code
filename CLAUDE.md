@@ -104,10 +104,19 @@ Not included: hobbies, "about me", chat IDs (Skype etc.), raw IP links.
   "captivating", "leverage", "empower", or "vibe coding".
 - Describe specialist work in the terms that target employers use (see the brief).
 - Use present tense for the current role and past tense for earlier roles.
+- Skill items (`data/skills.yaml` and variant `only` lists) use sentence case: capital first
+  letter, later words lowercase (`Docker compose`, `GitHub actions`, `Arch linux`, `Zsh`).
+  Keep acronyms in capitals (`PHP`, `AWS`, `Argo CD`). Keep the casing of names that have
+  capitals inside (`gRPC`, `jQuery`, `GitHub`, `MySQL`) and of names in parentheses.
+  Exceptions: `n8n`, `php-cs-fixer`, `nvm` and `gvm` stay lowercase. A variant `only` list
+  must match the data item exactly.
 
 ### Format (ATS-safe)
 - One column. No tables or text boxes for layout. Real text, no images of text.
 - Standard section headings, as listed above.
+- Every date has a month and a year, never a year only: `YYYY-MM` in `data/`, shown as
+  `Mon YYYY`. This applies to jobs, degrees and certifications. If a month is unknown,
+  ask the owner.
 - Dates as `Mon YYYY – Mon YYYY` or `Mon YYYY – Present`. Title on its own line, then
   `Company, City, Country | dates`.
 - Phone in international format. File name: `<First>-<Last>-<Role>.pdf` (the Makefile

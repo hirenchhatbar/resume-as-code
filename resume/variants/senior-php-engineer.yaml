@@ -8,7 +8,7 @@ skills:
   - ai
   - ai-apps
   - { id: programming, only: [PHP 8, SQL] }
-  - { id: backend, only: [Symfony, Slim, Laravel, Doctrine ORM, REST, OpenAPI (Swagger)] }
+  - { id: backend, only: [Symfony, Slim, Laravel, Doctrine ORM, REST, OpenAPI (Swagger), Composer, WordPress, Payment gateways, Third-party APIs] }
   - { id: testing, only: [PHPUnit, Pest, PHPStan, Rector, php-cs-fixer] }
   - data
   - caching
