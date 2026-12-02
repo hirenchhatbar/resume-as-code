@@ -37,6 +37,9 @@ astro.config.mjs        @astrojs/sitemap builds sitemap-index.xml from all pages
 - Absolute URLs use `Astro.site` (from `SITE_URL`; `http://localhost:4321` locally).
 - Use real text and semantic HTML (`header`, `nav`, `section`, `dl`). No text in images.
   Every link has descriptive text. Every image (when added) has `alt` text.
+- Every link to another site opens in a new tab: `target="_blank"` with `rel="noopener"`
+  (keep other `rel` values, for example `rel="me noopener"`). In-page anchors (`#...`),
+  links inside this site and `mailto:` links open in the same tab.
 - Performance: no web fonts, no client frameworks, no external scripts or trackers. CSS stays
   inline. Only the small theme scripts run on the client.
 

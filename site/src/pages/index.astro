@@ -109,7 +109,7 @@ const sections = ['Summary', 'Technical Skills', 'Professional Experience', 'Pro
     {repos.map((r) => (
       <article>
         <h3>{r.data.name}</h3>
-        <p class="job"><a href={r.data.url}>{r.data.url.replace(/^https:\/\//, '')}</a></p>
+        <p class="job"><a href={r.data.url} target="_blank" rel="noopener">{r.data.url.replace(/^https:\/\//, '')}</a></p>
         <p>{r.data.description}</p>
         <p>Stack: {r.data.stack.join(', ')}</p>
       </article>
@@ -141,7 +141,7 @@ const sections = ['Summary', 'Technical Skills', 'Professional Experience', 'Pro
       {links.map((l) => (
         <>
           <dt>{l.label}</dt>
-          <dd><a href={l.url} rel="me">{l.url.replace(/^https:\/\/(www\.)?/, '')}</a></dd>
+          <dd><a href={l.url} target="_blank" rel="me noopener">{l.url.replace(/^https:\/\/(www\.)?/, '')}</a></dd>
         </>
       ))}
     </dl>
