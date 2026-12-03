@@ -11,7 +11,7 @@ timezone: IST (UTC+05:30)
 # General summary: shown on the website. Resumes use the per-role summary in resume/variants/.
 summary:
   - Builds backend services in PHP, Go and Node.js at Openprovider, a B2B domain registrar with 6K+ resellers and 5M+ domains.
-  - Has 16 years of backend work, from Symfony SaaS products to a Go microservice and a TypeScript GraphQL BFF.
+  - Has 21 years of experience, from Symfony SaaS products to a Go microservice and a TypeScript GraphQL BFF.
   - Verifies AI-assisted code before merge, with quality gates (PHPStan, PHPUnit, Rector) and agent rules.
 
 contact:
