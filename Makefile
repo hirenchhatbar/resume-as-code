@@ -11,7 +11,8 @@ TYPST_IMAGE := ghcr.io/typst/typst:0.15.1
 TYPST := docker run --rm $(TTY) --init --user $(shell id -u):$(shell id -g) \
 	-v $(CURDIR):/app -w /app $(TYPST_IMAGE)
 # FONT: font family from resume/fonts/ (for example FONT="IBM Plex Sans"). Empty: Typst default.
-TYPST_INPUTS := --font-path /app/resume/fonts $(if $(PHONE),--input "phone=$(PHONE)") $(if $(FONT),--input "font=$(FONT)")
+# SIZE: body font size in pt (for example SIZE=10). Empty: 10.5.
+TYPST_INPUTS := --font-path /app/resume/fonts $(if $(PHONE),--input "phone=$(PHONE)") $(if $(FONT),--input "font=$(FONT)") $(if $(SIZE),--input "size=$(SIZE)")
 # Owner name from data/profile.yaml: "Jane Doe" -> Jane-Doe
 OWNER := $(shell sed -n "s/^name: *//p" data/profile.yaml | tr " " "-")
 # Variant file name -> PDF name: senior-golang-engineer -> $(OWNER)-Senior-Golang-Engineer.pdf
@@ -49,7 +50,7 @@ validate: ## Validate data/*.yaml and resume/variants/*.yaml against schema/*.sc
 shell: ## Open a shell in the Node container
 	$(NODE) sh
 
-resume: ## Build PDF resumes into resume/out (all variants, or V=<variant>; optional FONT="<family>")
+resume: ## Build PDF resumes into resume/out (all variants, or V=<variant>; optional FONT="<family>", SIZE=<pt>)
 	@test -n "$(or $(V),$(VARIANTS))" || { echo "No variants in resume/variants/"; exit 1; }
 	@mkdir -p resume/out
 	@for v in $(or $(V),$(VARIANTS)); do \

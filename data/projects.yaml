@@ -3,7 +3,9 @@
 # `job` is a job id in data/experience.yaml (the employer). Work details stay in experience bullets.
 # Variants select and order projects by `id` (resume/variants/*.yaml, key `projects`).
 # `{ id, only: [...] }` shows a subset of the stack (never a new item), as for skills.
-# The website shows every project in this order.
+# Website: `featured: true` projects show on the home page; the All projects page shows every
+# project in this order. `expanded: true` starts a project open; default is closed.
+# Resume variants list at most 3 projects.
 
 projects:
   - id: rcp
@@ -11,16 +13,22 @@ projects:
     job: openprovider
     description: Control panel where 6K+ resellers manage domains, DNS, SSL and email.
     stack: [TypeScript, Node.js, GraphQL, gRPC, React, PHP 8, Slim, Redis, Playwright]
+    featured: true
+    expanded: true
   - id: openprovider-mcp
     name: Openprovider MCP server (POC)
     job: openprovider
     description: MCP server that gives AI agents context on the Openprovider API, with quality gates on AI-written code.
     stack: [PHP 8.5, MCP, Guzzle, Gemini CLI, PHPStan, PHPUnit, php-cs-fixer, Rector]
+    featured: true
+    expanded: true
   - id: access-signon
     name: access-signon
     job: openprovider
     description: Added 2FA by email to the Go authentication service and its gateway, with OTP over RabbitMQ, resend and backup codes.
     stack: [Go, gRPC, gRPC-Gateway, PostgreSQL, RabbitMQ, SQLBoiler, Goose]
+    featured: true
+    expanded: true
   - id: hubspotter
     name: hubspotter
     job: openprovider

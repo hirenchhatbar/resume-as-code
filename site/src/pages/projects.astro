@@ -1,0 +1,37 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Entry from '../components/Entry.astro';
+
+const entry = await getEntry('profile', 'profile');
+if (!entry) throw new Error('data/profile.yaml did not load');
+const p = entry.data;
+const jobs = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+// Group by employer, in experience order; employers without projects drop out.
+const groups = jobs
+  .map((j) => ({ company: j.data.company, items: projects.filter((x) => x.data.job.id === j.id) }))
+  .filter((g) => g.items.length > 0);
+const companies = groups.map((g) => g.company);
+const list = companies.length > 1 ? `${companies.slice(0, -1).join(', ')} and ${companies.at(-1)}` : companies[0];
+
+const title = `All projects – ${p.name}, ${p.tagline}`;
+const description = `All ${projects.length} employer projects by ${p.name}, ${p.tagline.toLowerCase()}, at ${list.replace(/\.$/, '')}.`;
+const home = import.meta.env.BASE_URL;
+---
+
+<Base title={title} description={description}>
+  <header class="meta">
+    <div><span>{p.name}</span><span>{p.location}</span></div>
+    <div><span>{p.tagline}</span><span><a href={home}>Home</a></span></div>
+  </header>
+
+  <h1>All projects</h1>
+
+  {groups.map((g) => (
+    <section>
+      <h2>{g.company}</h2>
+      {g.items.map((x) => <Entry name={x.data.name} description={x.data.description} stack={x.data.stack} expanded={x.data.expanded} />)}
+    </section>
+  ))}
+</Base>

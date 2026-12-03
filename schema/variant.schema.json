@@ -35,8 +35,9 @@
       "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
     },
     "projects": {
-      "description": "Projects from data/projects.yaml, in display order. A project id shows the full stack; {id, only} shows the listed stack items, in that order. Unlisted projects do not show.",
+      "description": "Projects from data/projects.yaml, in display order. A project id shows the full stack; {id, only} shows the listed stack items, in that order. Unlisted projects do not show. Three at most.",
       "type": "array",
+      "maxItems": 3,
       "uniqueItems": true,
       "items": {
         "oneOf": [

@@ -5,8 +5,8 @@
 
 #set document(title: p.name + " – " + variant.headline, author: p.name)
 #set page(paper: "a4", margin: (x: 1.8cm, y: 1.6cm))
-// Font from the Makefile (FONT=..., files in resume/fonts/). Libertinus Serif is built into Typst.
-#set text(font: sys.inputs.at("font", default: "Libertinus Serif"), size: 10.5pt, lang: "en")
+// Font and body size from the Makefile (FONT=..., files in resume/fonts/; SIZE=... in pt). Libertinus Serif is built into Typst.
+#set text(font: sys.inputs.at("font", default: "Libertinus Serif"), size: float(sys.inputs.at("size", default: "10.5")) * 1pt, lang: "en")
 #set par(justify: false, leading: 0.55em)
 
 #show heading.where(level: 2): it => block(above: 1.2em, below: 0.6em)[
@@ -26,7 +26,7 @@
   #text(size: 20pt, weight: "bold")[#p.name] \
   #text(size: 12pt)[#variant.headline] \
   #p.location · #p.work_mode · #p.timezone \
-  #link("mailto:" + p.contact.email)[#p.contact.email]#if phone != none [ · #phone] \
+  #link("mailto:" + p.contact.email)[#p.contact.email]#if phone != none [ · #phone (#link("https://wa.me/" + phone.replace(regex("\D"), ""))[WhatsApp])] \
   #p.links.map(l => link(l.url)[#strip(l.url)]).join(" · ")
 ]
 
@@ -98,11 +98,12 @@
   #block(above: 0.8em, below: 0.8em)[
     *#d.degree* \
     #d.school, #d.location | #fmt(d.start) – #fmt(d.end)
+    #if "subjects" in d [\ Subjects: #d.subjects.join(", ")]
   ]
 ]
 #if edu.certifications.len() > 0 [
   == Certifications
-  #list(..edu.certifications.map(c => [#c.name#if "date" in c [ (#fmt(c.date))]]))
+  #list(..edu.certifications.map(c => [#c.name#if "date" in c [ (#fmt(c.date))]#if "subjects" in c [: #c.subjects.join(", ")]]))
 ]
 
 == Languages

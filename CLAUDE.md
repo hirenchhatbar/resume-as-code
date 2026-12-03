@@ -40,6 +40,7 @@ make help                       # list targets
 make resume                     # build every variant into resume/out/
 make resume V=<variant>         # build one variant (file name in resume/variants/, no .yaml)
 make resume FONT="Inter"        # use a font from resume/fonts/ (Inter, IBM Plex Sans, Source Sans 3)
+make resume SIZE=10             # body font size in pt (default 10.5)
 make resume-watch V=<variant>   # rebuild one PDF on save
 make install                    # install site dependencies
 make dev                        # dev server on http://localhost:4321
@@ -58,7 +59,9 @@ Zod drops every other field, so private values never reach the website. Keep it 
 2. Summary: headline + 3 lines, chosen per variant
 3. Technical Skills: grouped (`data/skills.yaml`)
 4. Professional Experience: employer work (`data/experience.yaml`)
-5. Projects: employer projects, linked to a job by its `id` (`data/projects.yaml`)
+5. Projects: employer projects, linked to a job by its `id` (`data/projects.yaml`). Three at most
+   per variant (the variant schema enforces it). The website home page shows the projects with
+   `featured: true` and links to an All projects page with every project.
 6. Open Source: the owner's own public repos only (`data/open-source.yaml`)
 7. Education: degrees (`data/education.yaml`)
 8. Certifications (`data/education.yaml`)

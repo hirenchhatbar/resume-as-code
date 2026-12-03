@@ -111,6 +111,16 @@ const ld = jsonLd && JSON.stringify(jsonLd).replace(/</g, '\\u003c');
       h3 { font-size: 1em; margin: 0; }
       .job { color: var(--muted); margin: 0 0 0.5em; }
       article ul { margin: 0; padding-left: 2ch; }
+      /* Job, project and repo toggles: the arrow shows the state. */
+      summary { list-style: none; cursor: pointer; }
+      summary::-webkit-details-marker { display: none; }
+      summary > :first-child { display: inline; }
+      summary > :first-child::before { content: '▸ ' / ''; }
+      details[open] > summary > :first-child::before { content: '▾ ' / ''; }
+      summary > :not(:first-child) { display: block; margin-left: 2ch; }
+      details > :not(summary) { margin-left: 2ch; }
+      .more { margin-left: 3ch; }
+      @media print { details::details-content { content-visibility: visible; } }
       footer { margin-top: 4em; }
       button {
         font: inherit; color: var(--fg); background: none;

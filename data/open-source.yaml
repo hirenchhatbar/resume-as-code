@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../schema/open-source.schema.json
 # The owner's own public repositories only. No forks, no empty repos.
 # Every resume variant and the website show all of them, in this order.
+# `expanded: true` starts a repo open on the website; default is closed.
 
 repos:
   - id: cade
@@ -8,3 +9,4 @@ repos:
     url: https://github.com/hirenchhatbar/cade
     description: Terminal ADE for Claude Code that shows projects and sessions as a tree beside the real claude CLI.
     stack: [Go, Vaxis (TUI), Docker, Make]
+    expanded: true

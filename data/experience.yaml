@@ -4,11 +4,13 @@
 # The website shows every job and every bullet in this order.
 # Dates: YYYY-MM. No `end` means Present.
 # Tense: present for the current employer, past for earlier ones.
+# Website: `expanded: true` starts a job's bullets open; default is closed. Titles and dates always show.
 
 jobs:
   - id: openprovider
     company: Openprovider
     location: Rotterdam, Netherlands (Remote)
+    expanded: true
     roles:
       - { title: Engineering Team Lead (RCP), start: 2025-08 }
       - { title: Senior Backend Engineer, start: 2024-02, end: 2025-07 }
@@ -44,6 +46,7 @@ jobs:
   - id: weignyte
     company: Weignyte Limited
     location: Liverpool, UK (Remote)
+    expanded: true
     roles:
       - { title: Senior JavaScript/PHP Engineer (Technical Lead), start: 2023-01, end: 2024-02 }
       - { title: Senior Symfony/PHP Engineer (Technical Lead), start: 2020-02, end: 2022-12 }
@@ -76,6 +79,7 @@ jobs:
   - id: almighty
     company: Almighty Software Pvt. Ltd.
     location: Rajkot, India
+    expanded: true
     roles:
       - { title: Senior Symfony/PHP Engineer, start: 2012-01, end: 2020-02 }
     bullets:

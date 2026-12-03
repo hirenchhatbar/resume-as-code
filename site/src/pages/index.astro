@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Entry from '../components/Entry.astro';
 
 const entry = await getEntry('profile', 'profile');
 if (!entry) throw new Error('data/profile.yaml did not load');
@@ -79,40 +80,35 @@ const sections = ['Summary', 'Technical Skills', 'Professional Experience', 'Pro
     <h2>3. Professional Experience</h2>
     {jobs.map((j) => (
       <article>
-        {j.data.roles.map((r) => (
-          <>
-            <h3>{r.title}</h3>
-            <p class="job">{j.data.company}, {j.data.location} | {fmt(r.start)} – {fmt(r.end)}</p>
-          </>
-        ))}
-        <ul>
-          {j.data.bullets.map((b) => <li>{b.text}</li>)}
-        </ul>
+        <details open={j.data.expanded}>
+          <summary>
+            {j.data.roles.map((r) => (
+              <>
+                <h3>{r.title}</h3>
+                <span class="job">{j.data.company}, {j.data.location} | {fmt(r.start)} – {fmt(r.end)}</span>
+              </>
+            ))}
+          </summary>
+          <ul>
+            {j.data.bullets.map((b) => <li>{b.text}</li>)}
+          </ul>
+        </details>
       </article>
     ))}
   </section>
 
   <section id="section-4">
     <h2>4. Projects</h2>
-    {projects.map((x) => (
-      <article>
-        <h3>{x.data.name}</h3>
-        <p class="job">{company(x.data.job.id)}</p>
-        <p>{x.data.description}</p>
-        <p>Stack: {x.data.stack.join(', ')}</p>
-      </article>
+    {projects.filter((x) => x.data.featured).map((x) => (
+      <Entry name={x.data.name} sub={company(x.data.job.id)} description={x.data.description} stack={x.data.stack} expanded={x.data.expanded} />
     ))}
+    <p class="more"><a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/projects/`}>All projects ({projects.length})</a></p>
   </section>
 
   <section id="section-5">
     <h2>5. Open Source</h2>
     {repos.map((r) => (
-      <article>
-        <h3>{r.data.name}</h3>
-        <p class="job"><a href={r.data.url} target="_blank" rel="noopener">{r.data.url.replace(/^https:\/\//, '')}</a></p>
-        <p>{r.data.description}</p>
-        <p>Stack: {r.data.stack.join(', ')}</p>
-      </article>
+      <Entry name={r.data.name} url={r.data.url} description={r.data.description} stack={r.data.stack} expanded={r.data.expanded} />
     ))}
   </section>
 
@@ -122,6 +118,7 @@ const sections = ['Summary', 'Technical Skills', 'Professional Experience', 'Pro
       <article>
         <h3>{d.degree}</h3>
         <p class="job">{d.school}, {d.location} | {fmt(d.start)} – {fmt(d.end)}</p>
+        {d.subjects && <p>Subjects: {d.subjects.join(', ')}</p>}
       </article>
     ))}
   </section>
@@ -129,7 +126,7 @@ const sections = ['Summary', 'Technical Skills', 'Professional Experience', 'Pro
   <section id="section-7">
     <h2>7. Certifications</h2>
     <ul>
-      {edu.certifications.map((c) => <li>{c.name}{c.date && ` (${fmt(c.date)})`}</li>)}
+      {edu.certifications.map((c) => <li>{c.name}{c.date && ` (${fmt(c.date)})`}{c.subjects && `: ${c.subjects.join(', ')}`}</li>)}
     </ul>
   </section>
 
