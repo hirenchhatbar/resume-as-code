@@ -106,7 +106,8 @@ Not included: hobbies, "about me", chat IDs (Skype etc.), raw IP links.
 - Use plain, specific words. Do not use filler such as "seamlessly", "robust",
   "captivating", "leverage", "empower", or "vibe coding".
 - Describe specialist work in the terms that target employers use (see the brief).
-- Use present tense for the current role and past tense for earlier roles.
+- Use present tense for ongoing work in the current role. Use past tense for finished work
+  (for example a POC) and for earlier roles.
 - Skill items (`data/skills.yaml` and variant `only` lists) use sentence case: capital first
   letter, later words lowercase (`Docker compose`, `GitHub actions`, `Arch linux`, `Zsh`).
   Keep acronyms in capitals (`PHP`, `AWS`, `Argo CD`). Keep the casing of names that have

@@ -16,6 +16,8 @@ skills:
   - environment
 experience:
   - op-go-identity
+  - op-2fa
+  - op-hubspot
   - op-bff
   - op-lead
   - op-prod-fixes
@@ -26,6 +28,4 @@ experience:
   - am-classifieds
   - ace-php
 projects:
-  - { id: rcp, only: [gRPC, GraphQL, Redis] }
-  - access-signon
-  - hubspotter
+  - { id: rcp, only: [Go, gRPC, gRPC-Gateway, PostgreSQL, RabbitMQ, SQLBoiler, GORM, Redis, HubSpot CRM] }

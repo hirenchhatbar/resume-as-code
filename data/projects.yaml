@@ -12,45 +12,26 @@ projects:
     name: Reseller Control Panel (RCP)
     job: openprovider
     description: Control panel where 6K+ resellers manage domains, DNS, SSL and email.
-    stack: [TypeScript, Node.js, GraphQL, gRPC, React, PHP 8, Slim, Redis, Playwright]
+    stack: [TypeScript, Node.js, GraphQL, gRPC, React, PHP 8, Slim, Go, gRPC-Gateway, PostgreSQL, RabbitMQ, SQLBoiler, GORM, Redis, HubSpot CRM, MCP, Playwright]
     featured: true
     expanded: true
-  - id: openprovider-mcp
-    name: Openprovider MCP server (POC)
-    job: openprovider
-    description: MCP server that gives AI agents context on the Openprovider API, with quality gates on AI-written code.
-    stack: [PHP 8.5, MCP, Guzzle, Gemini CLI, PHPStan, PHPUnit, php-cs-fixer, Rector]
-    featured: true
-    expanded: true
-  - id: access-signon
-    name: access-signon
-    job: openprovider
-    description: Added 2FA by email to the Go authentication service and its gateway, with OTP over RabbitMQ, resend and backup codes.
-    stack: [Go, gRPC, gRPC-Gateway, PostgreSQL, RabbitMQ, SQLBoiler, Goose]
-    featured: true
-    expanded: true
-  - id: hubspotter
-    name: hubspotter
-    job: openprovider
-    description: Extended the Go service that updates HubSpot CRM from service events to sync all reseller contact and company fields.
-    stack: [Go, RabbitMQ, GORM, HubSpot CRM]
   - id: care-preference-v2
     name: Care Preference v2.0
     job: weignyte
     description: Platform for UK care providers to manage staff, training, rotas, service users and incidents.
     stack: [Node.js, Express, React, Vite, MariaDB, Nginx]
-  - id: clearly-interiors
-    name: Clearly Interiors
+  - id: job-management-saas
+    name: Job Management SaaS
     job: weignyte
     description: Job-management app (jobs, appointments, HR, reports) that runs as SaaS for many customers from one code base.
     stack: [Symfony 5, Doctrine ORM, MariaDB, Nginx, Bootstrap 5, Webpack]
-  - id: yellowmeducation
-    name: YellowMeducation
+  - id: exam-revision-platform
+    name: Medical Exam Revision Platform
     job: weignyte
     description: FRCEM exam-prep platform with revision sessions, mock exams, subscriptions and progress statistics.
     stack: [Symfony 6, Doctrine ORM, Elasticsearch, Stripe, Twig, MariaDB]
-  - id: purooz
-    name: Purooz
+  - id: real-estate-portal
+    name: Real Estate SaaS Portal
     job: weignyte
     description: SaaS real-estate portal where dealers post properties and buyers search them by location and send enquiries.
     stack: [Symfony, Doctrine ORM, Elasticsearch, MariaDB, Bootstrap 5]
@@ -59,8 +40,8 @@ projects:
     job: weignyte
     description: Added service-user reviews, competency management and a policies file manager to the live care platform.
     stack: [Symfony 2.8, Doctrine ORM, MariaDB, Nginx]
-  - id: nettivuokraus
-    name: Nettivuokraus
+  - id: rental-marketplace
+    name: Rental Marketplace
     job: almighty
     description: Rental marketplace in Finland with availability calendars synced to Elasticsearch and ad imports from JSON, XML and CSV.
     stack: [Symfony 3, Doctrine ORM, Elasticsearch, Redis, MariaDB, AWS S3, Jenkins, Docker]

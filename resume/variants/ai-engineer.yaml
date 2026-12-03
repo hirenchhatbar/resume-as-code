@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../schema/variant.schema.json
 headline: Backend Engineer – AI-Assisted Development
 summary:
-  - Built an MCP server POC at Openprovider with Quality gates on AI-written code (PHPStan, PHPUnit, php-cs-fixer, Rector).
-  - Set the agent rules (CLAUDE.md, .claude/rules) and graph-based code context (graphify MCP) for team repos.
+  - Built an MCP server POC for RCP at Openprovider with quality gates on AI-written code (PHPStan, PHPUnit, php-cs-fixer, Rector).
+  - Sets the agent rules (CLAUDE.md, .claude/rules) and graph-based code context (graphify MCP) for team repos.
   - Built cade, a terminal ADE in Go for Claude Code agents, and verifies AI-assisted changes before merge.
 skills:
   - ai
@@ -29,4 +29,3 @@ experience:
   - ace-php
 projects:
   - rcp
-  - openprovider-mcp

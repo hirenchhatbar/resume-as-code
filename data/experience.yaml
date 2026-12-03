@@ -3,7 +3,7 @@
 # Variants select and order bullets by `id` (resume/variants/*.yaml, key `experience`).
 # The website shows every job and every bullet in this order.
 # Dates: YYYY-MM. No `end` means Present.
-# Tense: present for the current employer, past for earlier ones.
+# Tense: present for ongoing work in the current job, past for finished work (a POC) and earlier jobs.
 # Website: `expanded: true` starts a job's bullets open; default is closed. Titles and dates always show.
 
 jobs:
@@ -27,6 +27,12 @@ jobs:
       - id: op-go-identity
         text: Builds an identity-account microservice in Go that connects to the PHP sign-up flows.
         tags: [backend, go]
+      - id: op-2fa
+        text: Added 2FA by email to the RCP Go authentication service (access-signon) and its gateway, with OTP over RabbitMQ, resend and backup codes.
+        tags: [backend, go, security]
+      - id: op-hubspot
+        text: Extended the Go service (hubspotter) that updates HubSpot CRM from RCP service events to sync all reseller contact and company fields.
+        tags: [backend, go, integration]
       - id: op-php-services
         text: Writes PHP 8 services for a B2B reseller platform (domains, DNS, SSL, email) with 6K+ resellers, under ISO 27001.
         tags: [backend, php]
@@ -37,7 +43,7 @@ jobs:
         text: Diagnoses production issues, such as stuck sign-ups and bad SSL vendor data, and repairs data with tested PHP scripts.
         tags: [backend, php, support]
       - id: op-mcp-poc
-        text: Built an MCP server POC with quality gates on AI-written code (PHPStan, PHPUnit, php-cs-fixer, Rector).
+        text: Built an MCP server POC for RCP that gives AI agents context on the Openprovider API, with quality gates (PHPStan, PHPUnit, php-cs-fixer, Rector).
         tags: [ai, php, testing]
       - id: op-agent-rules
         text: Sets agent rules (CLAUDE.md, .claude/rules) and graph-based code context (graphify MCP) for team repositories.
@@ -58,16 +64,16 @@ jobs:
         text: Built authentication and role permissions with Express middleware and a React permissions page.
         tags: [backend, frontend, javascript, security]
       - id: wg-saas
-        text: Turned a Symfony 5 job-management app (Clearly Interiors) into SaaS that runs many customers from one code base.
+        text: Turned a Symfony 5 job-management app into SaaS that runs many customers from one code base.
         tags: [backend, php, symfony, saas]
       - id: wg-acl
         text: Built role-based access control with a custom Symfony Security voter.
         tags: [backend, php, symfony, security]
       - id: wg-elasticsearch
-        text: Integrated Elasticsearch to load exam questions faster on YellowMeducation, an FRCEM exam-prep platform (Symfony 6).
+        text: Integrated Elasticsearch to load exam questions faster on an FRCEM exam-prep platform (Symfony 6).
         tags: [backend, php, symfony, data]
       - id: wg-stripe
-        text: Integrated Stripe payments (PCI compliant) into the YellowMeducation sign-up and subscription flow.
+        text: Integrated Stripe payments (PCI compliant) into the exam-prep platform sign-up and subscription flow.
         tags: [backend, php, integration]
       - id: wg-dtap
         text: Managed DTAP environments, releases and server upgrades on Nginx, PHP-FPM and MariaDB.

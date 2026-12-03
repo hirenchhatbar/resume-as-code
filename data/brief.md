@@ -13,7 +13,7 @@ AI-written code, AI cost control.
 
 - Go: Openprovider identity-account microservice; public repos cade and hirectl.
 - AI: cade (Claude Code terminal ADE, with CLAUDE.md and rules); Openprovider MCP server
-  POC with quality gates (PHPStan, PHPUnit, php-cs-fixer, Rector) on AI-written code.
+  POC for RCP with quality gates (PHPStan, PHPUnit, php-cs-fixer, Rector) on AI-written code.
 - TypeScript, GraphQL, gRPC, React, Playwright: Openprovider RCP (Node.js GraphQL BFF over
   gRPC contracts, React UI with Playwright e2e tests).
 - Kubernetes: works with pods, services and deployments (Argo CD, port forwarding). Does not
