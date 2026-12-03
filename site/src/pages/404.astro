@@ -1,8 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
 ---
 
 <Base title="404 – Page not found" description="This page does not exist." noindex>
+  <Header page="404" />
+
   <h1>404 – Page not found</h1>
   <p>This page does not exist. Go to the <a href={import.meta.env.BASE_URL}>home page</a>.</p>
 </Base>

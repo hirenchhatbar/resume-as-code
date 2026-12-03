@@ -2,6 +2,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Entry from '../components/Entry.astro';
+import Header from '../components/Header.astro';
 
 const entry = await getEntry('profile', 'profile');
 if (!entry) throw new Error('data/profile.yaml did not load');
@@ -39,16 +40,11 @@ const jsonLd = {
   },
 };
 
-const date = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 const sections = ['Summary', 'Technical Skills', 'Professional Experience', 'Projects', 'Open Source', 'Education', 'Certifications', 'Contact', 'Languages'];
 ---
 
 <Base title={title} description={description} jsonLd={jsonLd}>
-  <header class="meta">
-    <div><span>{p.name}</span><span>{p.location}</span></div>
-    <div><span>{p.tagline}</span><span>{p.work_mode} · {p.timezone}</span></div>
-    <div><span></span><span>{date}</span></div>
-  </header>
+  <Header />
 
   <h1>{p.name}</h1>
 

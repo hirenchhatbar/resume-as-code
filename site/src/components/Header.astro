@@ -1,0 +1,25 @@
+---
+// Shared page header: the same on every page. Rules: site/CLAUDE.md.
+// Pass `page` on every page except home; it shows a breadcrumb back to home.
+import { getEntry } from 'astro:content';
+
+interface Props {
+  page?: string;
+}
+const { page } = Astro.props;
+const entry = await getEntry('profile', 'profile');
+if (!entry) throw new Error('data/profile.yaml did not load');
+const p = entry.data;
+const date = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+---
+
+<header class="meta">
+  <div><span>{p.name}</span><span>{p.location}</span></div>
+  <div><span>{p.tagline}</span><span>{p.work_mode} · {p.timezone}</span></div>
+  <div>
+    {page ? (
+      <nav aria-label="Breadcrumb"><a href={import.meta.env.BASE_URL}>Home</a> / <span aria-current="page">{page}</span></nav>
+    ) : <span></span>}
+    <span>{date}</span>
+  </div>
+</header>

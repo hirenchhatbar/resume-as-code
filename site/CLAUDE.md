@@ -10,6 +10,8 @@ src/content.config.ts   Collections + zod schemas. Lists only the fields the sit
 src/layouts/Base.astro  Shared <head> (all SEO tags), theme toggle, global styles.
 src/pages/index.astro   Home page. Builds title, description and JSON-LD from data.
 src/pages/projects.astro All projects page: every project, grouped by employer.
+src/components/Header.astro Shared page header (name, location, tagline, work mode, date).
+                        Every page uses it. Sub-pages pass `page` for a breadcrumb to home.
 src/components/Entry.astro One project or repo. A <details> toggle (arrow) opens description and stack.
                         Jobs on the home page use the same toggle for their bullets.
 src/pages/404.astro     Not-found page (noindex). GitHub Pages serves it for unknown paths.
@@ -19,6 +21,13 @@ og.typ                  Open Graph image (1200x630) from data. `make og` writes
                         public/og.png (git-ignored; CI builds it before `npm run build`).
 astro.config.mjs        @astrojs/sitemap builds sitemap-index.xml from all pages.
 ```
+
+## Header and navigation (every page)
+
+- Every page, 404 included, starts with `<Header />` from `src/components/Header.astro`.
+  Do not write a page header by hand. A header change goes in `Header.astro` only.
+- The home page uses `<Header />`. Every other page passes its name:
+  `<Header page="All projects" />`. This shows the breadcrumb `Home / <page>`.
 
 ## SEO rules (every page)
 
