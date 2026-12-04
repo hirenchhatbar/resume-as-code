@@ -1,0 +1,24 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Job from '../components/Job.astro';
+
+const entry = await getEntry('profile', 'profile');
+if (!entry) throw new Error('data/profile.yaml did not load');
+const p = entry.data;
+const jobs = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+
+const title = `All experience – ${p.name}, ${p.tagline}`;
+const description = `All ${jobs.length} jobs of ${p.name}, ${p.tagline.toLowerCase()}: roles, employers, dates and responsibilities.`;
+---
+
+<Base title={title} description={description}>
+  <Header page="All experience" />
+
+  <h1>All experience</h1>
+
+  <section>
+    {jobs.map((j) => <Job job={j} level={2} />)}
+  </section>
+</Base>

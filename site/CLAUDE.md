@@ -10,10 +10,12 @@ src/content.config.ts   Collections + zod schemas. Lists only the fields the sit
 src/layouts/Base.astro  Shared <head> (all SEO tags), theme toggle, global styles.
 src/pages/index.astro   Home page. Builds title, description and JSON-LD from data.
 src/pages/projects.astro All projects page: every project, grouped by employer.
+src/pages/experience.astro All experience page: every job. The home page shows the first 3.
 src/components/Header.astro Shared page header (name, location, tagline, work mode, date).
                         Every page uses it. Sub-pages pass `page` for a breadcrumb to home.
 src/components/Entry.astro One project or repo. A <details> toggle (arrow) opens description and stack.
-                        Jobs on the home page use the same toggle for their bullets.
+src/components/Job.astro One job (roles, dates, bullets) in the same toggle. Home and All experience use it.
+src/lib/date.ts         `fmt`: `YYYY-MM` to `Mon YYYY`.
 src/pages/404.astro     Not-found page (noindex). GitHub Pages serves it for unknown paths.
 src/pages/robots.txt.ts Allows all crawlers, points to sitemap-index.xml.
 public/favicon.svg      Section sign (§) icon, follows light and dark theme.

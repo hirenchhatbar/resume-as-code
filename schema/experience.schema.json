@@ -22,7 +22,7 @@
           "company": { "type": "string", "minLength": 1 },
           "location": { "type": "string", "minLength": 1 },
           "expanded": { "description": "Website: bullets start open. Default: closed.", "type": "boolean" },
-          "hidden": { "description": "Hide this job in PDFs and on the website. Default: shown.", "type": "boolean" },
+          "hidden": { "description": "Hide this job in PDFs. The website still shows it. Default: shown.", "type": "boolean" },
           "roles": {
             "description": "Newest first. No `end` means Present.",
             "type": "array",

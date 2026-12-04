@@ -5,7 +5,7 @@
 # The website shows every job and every bullet in this order.
 # Dates: YYYY-MM. No `end` means Present.
 # Tense: present for ongoing work in the current job, past for finished work (a POC) and earlier jobs.
-# `hidden: true` keeps a job in the data but hides it in PDFs and on the website.
+# `hidden: true` keeps a job in the data but hides it in PDFs only. The website shows it.
 # Website: `expanded: true` starts a job's bullets open; default is closed. Titles and dates always show.
 
 jobs:
@@ -73,7 +73,6 @@ jobs:
   - id: weignyte
     company: Weignyte Limited
     location: Liverpool, UK (Remote)
-    expanded: true
     roles:
       - { title: Senior Full Stack Developer, start: 2020-02, end: 2024-02 }
     # Responsibility text is the owner's own wording, kept verbatim on request (verbs in past tense).
@@ -130,7 +129,6 @@ jobs:
   - id: almighty
     company: Almighty Software Pvt. Ltd.
     location: Rajkot, India
-    expanded: true
     roles:
       - { title: Senior Symfony/PHP Developer, start: 2012-01, end: 2020-01 }
     # Responsibility text is the owner's own wording (only missing to/for/at added, on request).

@@ -101,7 +101,7 @@
   #let all = r.at("bullets", default: ())
   #let bs = if "open_source" not in variant { all } else { variant.open_source.map(id => all.find(b => b.id == id)).filter(b => b != none) }
   #block(above: 0.8em, below: 0.8em)[
-    *#r.name* – #link(r.url)[#strip(r.url)] \
+    *#r.name* (#link(r.url)[#strip(r.url)]) \
     #r.description \
     #if bs.len() > 0 { list(..bs.map(b => b.text)) }
     _Stack:_ #r.stack.join(", ")

@@ -36,8 +36,8 @@ const skills = defineCollection({
 const month = z.string().regex(/^\d{4}-\d{2}$/);
 const experience = defineCollection({
   loader: file('../data/experience.yaml', {
-    // `hidden: true` jobs are dropped here, so no page shows them.
-    parser: (text) => (load(text) as { jobs: { hidden?: boolean }[] }).jobs.filter((j) => !j.hidden).map((j, order) => ({ ...j, order })),
+    // `hidden: true` hides a job in PDFs only. The website shows every job.
+    parser: (text) => (load(text) as { jobs: object[] }).jobs.map((j, order) => ({ ...j, order })),
   }),
   schema: z.object({
     order: z.number(),

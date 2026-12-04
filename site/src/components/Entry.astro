@@ -15,8 +15,7 @@ const { name, sub, url, description, stack, bullets = [], expanded, level: H = '
 
 <article>
   <details open={expanded}>
-    <summary><H>{name}</H>{sub && <span class="job">{sub}</span>}</summary>
-    {url && <p class="job"><a href={url} target="_blank" rel="noopener">{url.replace(/^https:\/\//, '')}</a></p>}
+    <summary><H>{name}{url && <> (<a href={url} target="_blank" rel="noopener">{url.replace(/^https:\/\//, '')}</a>)</>}</H>{sub && <span class="job">{sub}</span>}</summary>
     <p>{description}</p>
     {bullets.length > 0 && <ul>{bullets.map((b) => <li>{b.text}</li>)}</ul>}
     <p>Stack: {stack.join(', ')}</p>

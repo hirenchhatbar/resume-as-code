@@ -12,7 +12,7 @@ projects:
     name: Reseller Control Panel (RCP)
     job: openprovider
     description: Control panel where 6K+ resellers manage domains, DNS, SSL and email.
-    stack: [TypeScript, Node.js, GraphQL, gRPC, React, PHP 8, Slim, Go, gRPC-Gateway, PostgreSQL, RabbitMQ, SQLBoiler, GORM, Redis, HubSpot CRM, MCP, Playwright, OTP Engine, Mailjet, Mailcow, Vitest, Satis, Elasticsearch]
+    stack: [TypeScript, Node.js, GraphQL, gRPC, React, PHP, Slim, Go, gRPC-Gateway, PostgreSQL, RabbitMQ, SQLBoiler, GORM, Redis, HubSpot CRM, MCP, Playwright, OTP Engine, Mailjet, Mailcow, Vitest, Satis, Elasticsearch]
     bullets:
       - id: rcp-bff
         text: Designed and built the TypeScript GraphQL BFF (Node.js) for the RCP revamp, with a layered design (downstream, business logic, GraphQL) that joins various downstream services (gRPC, REST, Elasticsearch). Added TypeScript to the shared contracts and built the onboarding and domain registration APIs.
@@ -46,33 +46,233 @@ projects:
         tags: [backend, php, ssl, data]
     featured: true
     expanded: true
-  - id: care-preference-v2
-    name: Health Care System v2.0
-    job: weignyte
-    description: Platform for UK care providers to manage staff, training, rotas, service users and incidents.
-    stack: [Node.js, Express, React, Vite, MariaDB, Nginx]
   - id: job-management-saas
     name: Job Management SaaS
     job: weignyte
-    description: Job-management app (jobs, appointments, HR, reports) that runs as SaaS for many customers from one code base.
-    stack: [Symfony 5, Doctrine ORM, MariaDB, Nginx, Bootstrap 5, Webpack]
+    description: SaaS based job management web app
+    stack: [Symfony 6, Doctrine ORM, Nginx, PHP-FPM, MariaDB, API-first, Bootstrap 5, jQuery, Webpack]
+    # Bullet text is the owner's own wording (verbs in past tense, small grammar fixes).
+    bullets:
+      - id: jm-job-listing
+        text: Developed the job listing page, with a search dialog with various fields, data listing, and pagination functionality.
+        tags: [backend, frontend, php, symfony]
+      - id: jm-job-detail
+        text: Created the job detail page with multiple UI sections for job details, stages, tasks, logs, notes, and appointments. Provided users the ability to add, edit, and delete job details and export reports in Excel format.
+        tags: [backend, frontend, php, symfony]
+      - id: jm-reminders
+        text: Developed a custom Symfony command sending appointment reminders to users at different intervals and integrated it with Linux Crontab.
+        tags: [backend, php, symfony, linux]
+      - id: jm-appointment-calendar
+        text: Built an appointment calendar page with the fullcalendar JS library to manage client appointments, allowing addition, editing, and deletion of appointments.
+        tags: [frontend, javascript]
+      - id: jm-acl
+        text: Developed a user permissions system (ACL) that included authentication and authorization in a resource and user role matrix, using the symfony/security component by creating a custom Voter.
+        tags: [backend, php, symfony, security]
+      - id: jm-reports
+        text: Built various detail and summary reports, allowing users to export them in Excel format by integrating the phpoffice/phpspreadsheet library.
+        tags: [backend, php, reports]
+      - id: jm-hr
+        text: Developed a dedicated HR section for schedules and leave management of employees. Enabled superiors to approve or decline leave requests and connected this to client appointments.
+        tags: [backend, frontend, php, symfony]
+      - id: jm-hr-calendar
+        text: Built an HR calendar using the fullcalendar JS library that displayed the schedule/occupancy of all employees in a colour-friendly manner, using the mexitek/phpcolors library.
+        tags: [frontend, javascript, php]
+      - id: jm-dashboards
+        text: Created user dashboards and WIP (Work In Progress) pages for various user types.
+        tags: [frontend, backend, php]
+      - id: jm-notifications
+        text: Developed a dynamic notification system based on user roles to alert users of any events in the system via email and popup notifications.
+        tags: [backend, php, symfony]
+      - id: jm-image-editor
+        text: Integrated the cropperjs JS library in the UI and the intervention/image library in the backend to develop image editor features such as moving, zooming, cropping, and rotating images. Provided images in various dimensions and sizes on-the-fly using intervention/image to meet design requirements.
+        tags: [frontend, backend, javascript, php]
+      - id: jm-uploader
+        text: Built a file and directory uploader by integrating the dropzone JS library on the UI side and the league/flysystem-bundle library on the backend side. Incorporated the maennchen/zipstream-php library to enable users to download a ZIP of an entire directory.
+        tags: [frontend, backend, javascript, php, symfony]
+      - id: jm-saas
+        text: Implemented a full-fledged SaaS by tweaking Nginx, the Symfony bundle ecosystem, Doctrine query execution, and Linux bash scripting. This allowed the same code base to run many SME and enterprise customers from a single web root.
+        tags: [backend, php, symfony, devops, architecture]
+      - id: jm-docs
+        text: Provided technical documentation and flow charts for system understanding.
+        tags: [practices, documentation]
+      - id: jm-faker
+        text: Integrated the fzaninotto/faker library to generate sample GDPR-compliant data for test and demo environments.
+        tags: [backend, php, testing, security]
+      - id: jm-releases
+        text: Coordinated with the project manager to plan version releases and prepared release deployments on staging (UAT) and production servers upon approval.
+        tags: [devops, lead]
+      - id: jm-bug-fixes
+        text: Prioritised tasks, fixed urgent bugs, and deployed them on production to maintain customer service and meet value commitments.
+        tags: [backend, maintenance]
+      - id: jm-upgrades
+        text: Kept Symfony, PHP libraries, and NPM packages up-to-date by updating and upgrading them at periodic intervals.
+        tags: [backend, php, symfony, maintenance]
+    featured: true
+  - id: care-preference-v2
+    name: Health Care System v2.0
+    job: weignyte
+    description: Online platform for UK care providers to manage employees, their training, rotas and performance, plus service users and their incidents.
+    stack: [React, Bootstrap, SASS, Dropzone, Axios, Node.js, Express, Vite.js, MariaDB, Nginx, Linux, MySQL, Workbench, Postman]
+    # Bullet text is the owner's own wording (verbs in past tense, small grammar fixes).
+    bullets:
+      - id: cp2-mvc
+        text: Employed the MVC design pattern to enhance the structure and organisation of the backend REST APIs constructed using Express.
+        tags: [backend, javascript, architecture]
+      - id: cp2-nova
+        text: Devised a highly adaptable and efficient architecture, named 'Nova,' which facilitated rapid development of REST APIs, microservices, and CLI projects while adhering to the principles of Rapid Application Development (RAD).
+        tags: [backend, javascript, architecture, lead]
+      - id: cp2-nova-ui
+        text: Constructed an abstract and high-performing architecture, termed 'Nova UI,' tailored for swift development of efficient React-based user interfaces that aligned with the Rapid Application Development (RAD) philosophy.
+        tags: [frontend, react, architecture, lead]
+      - id: cp2-ui-libs
+        text: Seamlessly integrated various UI libraries, such as React, Bootstrap, and Dropzone, into the solution-building process, ensuring a cohesive and feature-rich user experience.
+        tags: [frontend, react]
+      - id: cp2-team-package
+        text: Outlined a solution and developed an NPM package specifically designed to manage hierarchical information for the Team module.
+        tags: [backend, javascript]
+      - id: cp2-auth
+        text: Implemented a robust authentication and authorization system in the REST APIs using middleware in Express, while also constructing a permission page in the React UI for efficient management.
+        tags: [backend, frontend, javascript, react, security]
+      - id: cp2-cicd
+        text: Defined a comprehensive CI/CD pipeline and server setup, incorporating Nginx as a reverse proxy, MariaDB server, PM2, NVM (Node Version Manager), and cron jobs, all while adhering to robust security guidelines.
+        tags: [devops, security]
+      - id: cp2-upgrades
+        text: Regularly updated and upgraded NPM packages and Node.js to ensure the utilisation of the latest features and improvements.
+        tags: [backend, javascript, maintenance]
+      - id: cp2-performance
+        text: Implemented optimization techniques such as lazy loading, minimising the number of React components, and utilising lightweight NPM packages in the React UI to proactively safeguard performance and prevent potential speed-related issues in the future.
+        tags: [frontend, react, performance]
+      - id: cp2-guidelines
+        text: Established comprehensive guidelines encompassing directory structure, coding conventions, naming conventions, and preferred NPM packages for both the frontend React UI and the backend REST API components.
+        tags: [practices, lead]
+      - id: cp2-docs
+        text: Prepared detailed documentation elucidating naming conventions, directory structure, SDLC Workflow, and popular open source NPM packages that can effectively address specific challenges encountered during application development.
+        tags: [practices, documentation]
+    featured: true
   - id: exam-revision-platform
     name: Medical Exam Revision Platform
     job: weignyte
-    description: FRCEM exam-prep platform with revision sessions, mock exams, subscriptions and progress statistics.
-    stack: [Symfony 6, Doctrine ORM, Elasticsearch, Stripe, Twig, MariaDB]
+    description: Online platform where medical students buy a subscription and prepare for FRCEM exams with revision sessions, mock exams and progress statistics.
+    stack: [Symfony 6, Doctrine ORM, Nginx, PHP-FPM, MariaDB, Elasticsearch, API-first, Twig, Bootstrap 5, jQuery, Webpack]
+    # Bullet text is the owner's own wording (verbs in past tense).
+    bullets:
+      - id: er-landing-pages
+        text: Developed landing pages for revision sessions and mock exams in Twig.
+        tags: [frontend, php, symfony]
+      - id: er-question-page
+        text: Developed the UI/UX of the question detail page with answers as options.
+        tags: [frontend]
+      - id: er-lazy-loading
+        text: Applied lazy loading to certain UI elements to load the question page faster when the user switched to the next or previous question.
+        tags: [frontend, javascript, performance]
+      - id: er-user-journey
+        text: Integrated a full-fledged user journey (registration, course selection, third-party payment integration and mailing).
+        tags: [backend, php, symfony, integration]
+      - id: er-stripe
+        text: Integrated Stripe payment gateway (PCI compliant).
+        tags: [backend, php, integration, billing]
+      - id: er-elasticsearch
+        text: Integrated Elasticsearch for faster loading of question details, including index handling, document creation, updates, removal and search by different criteria.
+        tags: [backend, php, elasticsearch, performance]
+      - id: er-mobile-detect
+        text: Used the mobiledetect/mobiledetectlib library to integrate different types of UI / UX rendering and complex responsiveness across multiple devices.
+        tags: [frontend, php]
+      - id: er-recaptcha
+        text: Created a new custom Symfony constraint / validator plugging in the google/recaptcha library for spam control.
+        tags: [backend, php, symfony, security]
+      - id: er-question-import
+        text: Created a custom Symfony command to import question data from provided Excel sheets by integrating phpoffice/phpspreadsheet. The command persisted data in the database, including downloading, optimising and storing images as well.
+        tags: [backend, php, symfony, data]
+      - id: er-import-checks
+        text: Prepared raw SQL queries to check data integrity and find issues / bugs after import.
+        tags: [backend, sql, data]
+      - id: er-user-sync
+        text: Discovered and implemented a solution for syncing users between two systems (WordPress and the Symfony app).
+        tags: [backend, php, symfony, integration]
+      - id: er-docs
+        text: Wrote technical documentation in Confluence.
+        tags: [practices, documentation]
+      - id: er-carbon
+        text: Used the nesbot/carbon library to handle dates and date manipulation in the system.
+        tags: [backend, php]
+      - id: er-releases
+        text: Prepared deployments for UAT and production releases.
+        tags: [devops]
+      - id: er-dtap
+        text: Maintained DTAP environments and performed OS and PHP updates / upgrades at periodic intervals to keep them up-to-date.
+        tags: [devops, linux, maintenance]
+      - id: er-upgrades
+        text: Updated / upgraded Symfony, PHP libraries and NPM packages at periodic intervals to keep them up-to-date.
+        tags: [backend, php, symfony, maintenance]
+      - id: er-ssh-sftp
+        text: Set up SSH and SFTP servers using public key authentication (.pem file).
+        tags: [devops, linux, security]
   - id: real-estate-portal
     name: Real Estate SaaS Portal
     job: weignyte
-    description: SaaS real-estate portal where dealers post properties and buyers search them by location and send enquiries.
-    stack: [Symfony, Doctrine ORM, Elasticsearch, MariaDB, Bootstrap 5]
+    description: SaaS based real estate portal where property dealers manage and post their properties, and buyers search properties and submit contact requests.
+    stack: [Symfony, Doctrine ORM, Nginx, PHP-FPM, MariaDB, Elasticsearch, API-first, Bootstrap 5, jQuery, Webpack]
+    # Bullet text is the owner's own wording (verbs in past tense, small grammar fixes).
+    bullets:
+      - id: re-research
+        text: Conducted market research in the real estate industry and designed a comprehensive database schema and Elasticsearch index mappings.
+        tags: [backend, data, elasticsearch, architecture]
+      - id: re-search
+        text: Created a search interface with various fields to allow users to find properties of interest and nearest locations. Displayed search results in a listing format from the Elasticsearch index.
+        tags: [backend, frontend, php, elasticsearch]
+      - id: re-property-page
+        text: Developed a detailed property page with a contact form to submit inquiries.
+        tags: [frontend, php, symfony]
+      - id: re-blog
+        text: Built a blog section with article listings and a detailed article page. Provided administrative tools to allow easy editing and modification of blog content.
+        tags: [backend, frontend, php, symfony]
+      - id: re-admin
+        text: Developed an administrative section that enabled users to search and manage all properties within the system. Provided tools to modify almost every aspect of the public website.
+        tags: [backend, frontend, php, symfony]
+      - id: re-saas
+        text: Integrated SaaS for real estate dealers, providing an administrative interface for configuring logos, company names, and other business identities.
+        tags: [backend, php, symfony, architecture]
+      - id: re-docs
+        text: Created technical documentation to assist new dealers in onboarding to the system.
+        tags: [practices, documentation]
   - id: care-preference-v1
     name: Health Care System v1.0
     job: weignyte
-    description: Added service-user reviews, competency management and a policies file manager to the live care platform.
-    stack: [Symfony 2.8, Doctrine ORM, MariaDB, Nginx]
+    description: Online platform for UK care providers to manage employees, their training, rotas and performance, plus service users and their incidents.
+    stack: [Symfony 2.8, Doctrine ORM, Nginx, PHP-FPM, MariaDB]
+    # Bullet text is the owner's own wording (small grammar fixes).
+    bullets:
+      - id: cp1-setup
+        text: Configured GitLab repositories by creating branches, set up DTAP environments, and resolved issues encountered during the app setup in PHP 7.2. This was done while ensuring all steps in the Software Development Life Cycle (SDLC) were streamlined and adhered to the maintenance contract.
+        tags: [devops, php, maintenance]
+      - id: cp1-business-logic
+        text: Demonstrated expertise in code comprehension, debugging, and implementation of business logic for the app owner's latest requirements. Completed the partial implementation of features and resolved code-related issues.
+        tags: [backend, php, symfony, maintenance]
+      - id: cp1-service-user-liaison
+        text: Developed new functionality for service user liaison, including a review system, competencies management, and a policies and procedures function with a file manager.
+        tags: [backend, frontend, php, symfony]
+      - id: cp1-releases
+        text: Prepared the release and updated the staging (User Acceptance Testing) server. After approval, deployed the release to the production environment.
+        tags: [devops]
   - id: rental-marketplace
     name: Rental Marketplace
     job: almighty
-    description: Rental marketplace in Finland with availability calendars synced to Elasticsearch and ad imports from JSON, XML and CSV.
-    stack: [Symfony 3, Doctrine ORM, Elasticsearch, Redis, MariaDB, AWS S3, Jenkins, Docker]
+    description: Rental solution operating in Finland.
+    stack: [Symfony 3, Doctrine ORM, Nginx, PHP-FPM, MariaDB, Elasticsearch, Redis, AWS S3, Jenkins, Docker]
+    # Bullet text is the owner's own wording (verbs in past tense, small grammar fixes).
+    bullets:
+      - id: rm-schema
+        text: Developed the database schema and Elasticsearch index mappings to efficiently store the availability of rental items based on different rental models (such as daily, weekly, overnight, etc.).
+        tags: [backend, data, elasticsearch]
+      - id: rm-availability-sync
+        text: Built a Symfony command that generated availability in real time during user actions on the website. The command ran in the background and synced database entries to Elasticsearch.
+        tags: [backend, php, symfony, elasticsearch]
+      - id: rm-calendar
+        text: Created a JavaScript solution that displayed availability on a calendar using different colours and designs. Integrated AJAX requests to ensure the calendar accurately reflected the state of the database during navigation.
+        tags: [frontend, javascript]
+      - id: rm-available-search
+        text: Constructed a join query in Elasticsearch to enable search options that display only available items.
+        tags: [backend, elasticsearch]
+      - id: rm-ad-import
+        text: Imported advertisements in various formats, such as JSON, XML, CSV, etc., provided by sister websites and third-party providers, along with the corresponding mapping information and business rules. Built Symfony commands for this and set them to run daily using Jenkins.
+        tags: [backend, php, symfony, integration, devops]

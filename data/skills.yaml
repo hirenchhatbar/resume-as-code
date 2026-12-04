@@ -14,7 +14,7 @@ groups:
 
   - id: programming
     name: Programming
-    items: [PHP 8, Go, TypeScript, JavaScript (Node.js), SQL, Bash]
+    items: [PHP, Go, TypeScript, JavaScript (Node.js), SQL, Bash]
 
   - id: backend
     name: Backend

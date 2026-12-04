@@ -59,7 +59,8 @@ Zod drops every other field, so private values never reach the website. Keep it 
 2. Summary: headline + 3 lines, chosen per variant
 3. Technical Skills: grouped (`data/skills.yaml`)
 4. Professional Experience: employer work (`data/experience.yaml`). A job with `hidden: true`
-   stays in the data but shows in no PDF and not on the website.
+   stays in the data and on the website, but shows in no PDF.
+   The website home page shows the first 3 jobs and links to an All experience page with every job.
 5. Projects: employer projects, linked to a job by its `id` (`data/projects.yaml`). Three at most
    per variant (the variant schema enforces it). The website home page shows the projects with
    `featured: true` and links to an All projects page with every project.
@@ -130,6 +131,10 @@ Not included: hobbies, "about me", chat IDs (Skype etc.), raw IP links.
 - Every date has a month and a year, never a year only: `YYYY-MM` in `data/`, shown as
   `Mon YYYY`. This applies to jobs, degrees and certifications. If a month is unknown,
   ask the owner.
+- A named item with a link (a repo, a project, any new one) shows its name, then the link in
+  parentheses, without `https://` or `www.`: `cade (github.com/hirenchhatbar/cade)`. The PDF
+  and the website use the same form. Exception: contact links in the header (`links` in
+  `data/profile.yaml`) show the bare link only, for example `github.com/hirenchhatbar`.
 - Dates as `Mon YYYY – Mon YYYY` or `Mon YYYY – Present`. Title on its own line, then
   `Company, City, Country | dates`.
 - Phone in international format. File name: `<First>-<Last>-<Role>.pdf` (the Makefile
@@ -160,6 +165,7 @@ Not included: hobbies, "about me", chat IDs (Skype etc.), raw IP links.
   - Per-role headline and summary (`resume/variants/`). The website uses the general `tagline`
     and `summary` in `data/profile.yaml`.
   - Private values (the phone number). They reach PDFs only.
+  - Jobs with `hidden: true` (`data/experience.yaml`). They show on the website only.
 - When a variant summary changes a fact (a number, a technology, a claim), update the general
   `summary` in `data/profile.yaml` too. Facts must agree everywhere.
 - After a change to `name`, `tagline` or `location`, run `make og`.

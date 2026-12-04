@@ -1,0 +1,36 @@
+---
+// One job: roles with dates; a <details> toggle opens the bullets.
+import type { CollectionEntry } from 'astro:content';
+import { fmt } from '../lib/date';
+
+const { job: j, level = 3 } = Astro.props as { job: CollectionEntry<'experience'>; level?: 2 | 3 };
+// Title and role headings sit one level below the page section heading.
+const H = `h${level}` as 'h2' | 'h3';
+const H2 = `h${level + 1}` as 'h3' | 'h4';
+---
+
+<article>
+  <details open={j.data.expanded}>
+    <summary>
+      {j.data.roles.map((r) => (
+        <>
+          <H>{r.title}</H>
+          <span class="job">{j.data.company}, {j.data.location} | {fmt(r.start)} – {fmt(r.end)}</span>
+        </>
+      ))}
+    </summary>
+    {j.data.roles.filter((r) => r.bullets.length > 0).map((r) => (
+      <>
+        <H2 class="role">{r.title}</H2>
+        <ul>
+          {r.bullets.map((b) => <li>{b.text}</li>)}
+        </ul>
+      </>
+    ))}
+    {j.data.bullets.length > 0 && (
+      <ul>
+        {j.data.bullets.map((b) => <li>{b.text}</li>)}
+      </ul>
+    )}
+  </details>
+</article>

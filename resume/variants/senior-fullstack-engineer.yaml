@@ -64,6 +64,6 @@ experience:
   - ace-mentor
 projects:
   - { id: rcp, bullets: [rcp-bff, rcp-frontend, rcp-email-verification, rcp-email-2fa, rcp-mailjet, rcp-gst-validation, rcp-mailbox-quota, rcp-plesk-els, rcp-operation-fee, rcp-ssl-lifetime] }
-  - care-preference-v2
   - job-management-saas
+  - care-preference-v2
 open_source: [cade-daemon, cade-attention, cade-workspace, cade-review-panes, cade-config, cade-build]
