@@ -7,7 +7,7 @@ summary:
 skills:
   - ai
   - ai-apps
-  - { id: programming, only: [PHP 8, SQL] }
+  - { id: programming, only: [PHP, SQL] }
   - { id: backend, only: [Symfony, Slim, Laravel, Doctrine ORM, REST, OpenAPI (Swagger), Composer, WordPress, Payment gateways, Third-party APIs] }
   - { id: testing, only: [PHPUnit, Pest, PHPStan, Rector, php-cs-fixer] }
   - data
@@ -62,7 +62,7 @@ experience:
   - ace-templates
   - ace-mentor
 projects:
-  - { id: rcp, only: [PHP 8, Slim] }
+  - { id: rcp, only: [PHP, Slim] }
   - job-management-saas
   - exam-revision-platform
 open_source: [cade-daemon, cade-attention, cade-review-panes, cade-workspace, cade-config, cade-build]

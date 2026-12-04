@@ -8,7 +8,7 @@ skills:
   - ai
   - ai-apps
   - { id: testing, only: [PHPStan, PHPUnit, Rector, php-cs-fixer, Playwright] }
-  - { id: programming, only: [Go, PHP 8, TypeScript, Bash] }
+  - { id: programming, only: [Go, PHP, TypeScript, Bash] }
   - { id: backend, only: [gRPC, GraphQL, Symfony] }
   - data
   - caching

@@ -7,7 +7,7 @@ summary:
 skills:
   - ai
   - ai-apps
-  - { id: programming, only: [TypeScript, JavaScript (Node.js), PHP 8, Go] }
+  - { id: programming, only: [TypeScript, JavaScript (Node.js), PHP, Go] }
   - { id: frontend, only: [React, Next.js, Vite, Webpack, Urql, SCSS, jQuery, Bootstrap] }
   - { id: backend, only: [Express, GraphQL, REST, Symfony, gRPC] }
   - { id: testing, only: [Playwright, Vitest, Jest, PHPUnit] }

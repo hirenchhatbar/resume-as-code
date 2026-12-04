@@ -7,7 +7,7 @@ summary:
 skills:
   - ai
   - ai-apps
-  - { id: programming, only: [PHP 8, Go, TypeScript] }
+  - { id: programming, only: [PHP, Go, TypeScript] }
   - { id: backend, only: [Symfony, Slim, REST, OpenAPI (Swagger), gRPC, GraphQL, Payment gateways, Third-party APIs] }
   - { id: frontend, only: [React] }
   - data
