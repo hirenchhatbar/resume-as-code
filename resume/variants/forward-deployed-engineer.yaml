@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schema/variant.schema.json
 headline: Forward Deployed Engineer – Backend and Integrations
 summary:
-  - Turned reseller problems into product changes on a B2B domain platform with 6K+ resellers.
+  - Turned reseller problems into product changes on a B2B domain platform with thousands of resellers.
   - Diagnosed production issues, such as stuck sign-ups and bad SSL vendor data, and shipped fixes that restored onboarding.
   - Connected vendor APIs (Sectigo, Mailcow) and built end-to-end features in PHP, Go, TypeScript and React.
 skills:

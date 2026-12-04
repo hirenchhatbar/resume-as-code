@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schema/variant.schema.json
 headline: Senior Backend Engineer – PHP, Go, TypeScript
 summary:
-  - Built backend services in PHP, Go and Node.js at Openprovider, a B2B domain registrar with 6K+ resellers and 5M+ domains.
+  - Built backend services in PHP, Go and Node.js at Openprovider, a B2B domain registrar with thousands of resellers and millions of domains.
   - Built a TypeScript GraphQL BFF over gRPC microservices, with Redis caching and rate limits.
   - Verifies AI-assisted code before merge, with quality gates (PHPStan, PHPUnit, Rector) and agent rules.
 skills:
