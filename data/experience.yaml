@@ -58,7 +58,7 @@ jobs:
       - { title: Senior Symfony/PHP Engineer (Technical Lead), start: 2020-02, end: 2022-12 }
     bullets:
       - id: wg-care-arch
-        text: Designed the Express REST API and React UI architecture for Care Preference v2.0, a UK care-provider platform.
+        text: Designed the Express REST API and React UI architecture for Health Care System v2.0, a UK care-provider platform.
         tags: [backend, frontend, javascript, react, lead]
       - id: wg-care-auth
         text: Built authentication and role permissions with Express middleware and a React permissions page.

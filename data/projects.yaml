@@ -16,7 +16,7 @@ projects:
     featured: true
     expanded: true
   - id: care-preference-v2
-    name: Care Preference v2.0
+    name: Health Care System v2.0
     job: weignyte
     description: Platform for UK care providers to manage staff, training, rotas, service users and incidents.
     stack: [Node.js, Express, React, Vite, MariaDB, Nginx]
@@ -36,7 +36,7 @@ projects:
     description: SaaS real-estate portal where dealers post properties and buyers search them by location and send enquiries.
     stack: [Symfony, Doctrine ORM, Elasticsearch, MariaDB, Bootstrap 5]
   - id: care-preference-v1
-    name: Care Preference v1.0
+    name: Health Care System v1.0
     job: weignyte
     description: Added service-user reviews, competency management and a policies file manager to the live care platform.
     stack: [Symfony 2.8, Doctrine ORM, MariaDB, Nginx]

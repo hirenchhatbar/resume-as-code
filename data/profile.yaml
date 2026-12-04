@@ -22,7 +22,6 @@ links:
   - { label: Website, url: "https://hirenchhatbar.github.io" }
   - { label: LinkedIn, url: "https://www.linkedin.com/in/hirenchhatbar" }
   - { label: GitHub, url: "https://github.com/hirenchhatbar" }
-  - { label: GitLab, url: "https://gitlab.com/hirenchhatbar" }
 languages:
   - { name: English, level: B2 }
   - { name: Hindi, level: Intermediate }
