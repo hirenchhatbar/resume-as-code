@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=../../schema/variant.schema.json
 headline: Senior PHP Engineer – Symfony
 summary:
-  - Builds PHP 8 services for a reseller platform at Openprovider (domains, DNS, SSL, email), under ISO 27001.
+  - Built PHP 8 services for a reseller platform at Openprovider (domains, DNS, SSL, email), under ISO 27001.
   - Led Symfony SaaS builds in healthcare, education, real estate and rentals, with Doctrine, Elasticsearch and Redis.
-  - Integrates vendor APIs (Sectigo, Mailcow) and repairs production data with tested PHP scripts.
+  - Integrated vendor APIs (Sectigo, Mailcow) and repaired production data with tested PHP scripts.
 skills:
   - ai
   - ai-apps
@@ -16,21 +16,53 @@ skills:
   - practices
   - environment
 experience:
-  - op-php-services
-  - op-vendor-apis
-  - op-prod-fixes
-  - op-mcp-poc
   - op-lead
-  - wg-saas
-  - wg-acl
-  - wg-elasticsearch
-  - wg-stripe
+  - op-process
+  - op-review
+  - op-verify
+  - op-ai-cost
+  - op-ai-share
+  - op-mentor
+  - op-design
+  - op-security
+  - wg-design
+  - wg-integrations
+  - wg-security
   - wg-dtap
-  - wg-standards
-  - am-classifieds
+  - wg-cicd
+  - wg-review
+  - am-platform
   - am-releases
   - ace-php
+  - op-apis
+  - op-quality
+  - op-ood
+  - op-scale
+  - op-tools
+  - op-agile
+  - wg-performance
+  - wg-standards
+  - wg-testing
+  - wg-git
+  - wg-agile
+  - wg-ux
+  - wg-estimates
+  - wg-docs
+  - wg-mentor
+  - wg-learning
+  - am-custom
+  - am-agile
+  - am-team
+  - am-feasibility
+  - am-review
+  - am-mentor
+  - ace-uiux
+  - ace-cms
+  - ace-maintenance
+  - ace-templates
+  - ace-mentor
 projects:
   - { id: rcp, only: [PHP 8, Slim] }
   - job-management-saas
   - exam-revision-platform
+open_source: [cade-daemon, cade-attention, cade-review-panes, cade-workspace, cade-config, cade-build]

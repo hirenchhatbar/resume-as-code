@@ -19,7 +19,21 @@
           "url": { "type": "string", "pattern": "^https://" },
           "description": { "type": "string", "minLength": 1, "maxLength": 160 },
           "expanded": { "description": "Website: description and stack start open. Default: closed.", "type": "boolean" },
-          "stack": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+          "stack": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+          "bullets": {
+            "description": "Actual work done on the repo. Variants select them with `open_source`.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "text", "tags"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+                "text": { "type": "string", "minLength": 1, "maxLength": 300 },
+                "tags": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" } }
+              }
+            }
+          }
         }
       }
     }

@@ -43,7 +43,7 @@ groups:
 
   - id: practices
     name: Practices
-    items: [ISO 27001, Agile, Scrum, Kanban, Code review, SOLID, Jira]
+    items: [ISO 27001, Agile, Scrum, Kanban, Code review, SOLID, Jira, Technical leadership, Project management, Team coordination, Mentoring, Communication, Quality assurance, Process improvement]
 
   - id: environment
     name: Development Environment

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../schema/projects.schema.json
 # Employer projects, newest employer first. FIXED facts: identical in every variant and on the website.
-# `job` is a job id in data/experience.yaml (the employer). Work details stay in experience bullets.
+# `job` is a job id in data/experience.yaml (the employer). `bullets` list the actual work done; experience bullets list responsibilities.
 # Variants select and order projects by `id` (resume/variants/*.yaml, key `projects`).
 # `{ id, only: [...] }` shows a subset of the stack (never a new item), as for skills.
 # Website: `featured: true` projects show on the home page; the All projects page shows every
@@ -12,7 +12,38 @@ projects:
     name: Reseller Control Panel (RCP)
     job: openprovider
     description: Control panel where 6K+ resellers manage domains, DNS, SSL and email.
-    stack: [TypeScript, Node.js, GraphQL, gRPC, React, PHP 8, Slim, Go, gRPC-Gateway, PostgreSQL, RabbitMQ, SQLBoiler, GORM, Redis, HubSpot CRM, MCP, Playwright]
+    stack: [TypeScript, Node.js, GraphQL, gRPC, React, PHP 8, Slim, Go, gRPC-Gateway, PostgreSQL, RabbitMQ, SQLBoiler, GORM, Redis, HubSpot CRM, MCP, Playwright, OTP Engine, Mailjet, Mailcow, Vitest, Satis, Elasticsearch]
+    bullets:
+      - id: rcp-bff
+        text: Designed and built the TypeScript GraphQL BFF (Node.js) for the RCP revamp, with a layered design (downstream, business logic, GraphQL) that joins various downstream services (gRPC, REST, Elasticsearch). Added TypeScript to the shared contracts and built the onboarding and domain registration APIs.
+        tags: [backend, typescript, graphql, grpc, lead]
+      - id: rcp-frontend
+        text: Designed the React and TypeScript frontend architecture for the RCP revamp, with an atomic design system (atoms, molecules and larger parts) in a shared UI kit, and set up Vitest and Playwright tests.
+        tags: [frontend, react, typescript, testing, lead]
+      - id: rcp-email-2fa
+        text: Built email OTP 2FA for ~133K contacts with the third-party OTP Engine. access-signon (Go) publishes codes to a dedicated RabbitMQ queue, and push consumers in core (PHP) send them through Mailjet and retry failures with a configurable delay. Added resend limits and backup codes.
+        tags: [backend, go, php, security]
+      - id: rcp-mailjet
+        text: Designed the move of in-code transactional emails to Mailjet templates in 4 languages, one source of truth that marketing edits without a release. Made it config-driven and decoupled, with shared template variables and an SMTP fallback when Mailjet is down or blocked.
+        tags: [backend, php, integration, lead]
+      - id: rcp-email-verification
+        text: Built email verification for new reseller accounts (double opt-in). Core (PHP) sends a localized link through Mailjet, with a resend option and redirects for expired links. A Go service syncs the verification status to HubSpot.
+        tags: [backend, php, go, integration, security]
+      - id: rcp-gst-validation
+        text: Integrated the Masters India API to verify GST numbers of Indian resellers at sign-up and profile edit. Extended the openprovider/vat-validator Composer package, released it through the private Satis repository and wired it into core (PHP).
+        tags: [backend, php, integration, billing]
+      - id: rcp-mailbox-quota
+        text: Built paid mailbox storage upgrades for the email product in 5 GB steps up to 100 GB. The Mailcow API sets the quota, and the billing API charges each upgrade, gives a pro-rated refund of the previous one and renews at the total quota. Fixed a balance check that counted a payment twice.
+        tags: [backend, php, integration, billing]
+      - id: rcp-plesk-els
+        text: Rebuilt the monthly Plesk ELS charging job in PHP to pull only ELS licenses from the Plesk microservice. Fixed a date bug that skipped ~1,700 licenses and re-charged them, then billed each license on its own invoice line at its SKU price (~1,300 charges a month).
+        tags: [backend, php, billing, data]
+      - id: rcp-operation-fee
+        text: Built a €0.25 fee per domain operation for one high-volume reseller in a week, replacing its flat membership fee under a sales deal. Each paid operation gets its own invoice line with the domain name. Free operations, duplicate charges and all other resellers are excluded.
+        tags: [backend, php, billing]
+      - id: rcp-ssl-lifetime
+        text: Adapted SSL orders to the cut in certificate life from 365 to 199 days. Changed two PHP services so multi-year orders reissue 15 days before each certificate expires, cross-checked the system and repaired ~625 production orders by script with no downtime.
+        tags: [backend, php, ssl, data]
     featured: true
     expanded: true
   - id: care-preference-v2

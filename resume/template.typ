@@ -46,21 +46,26 @@
 ]
 
 == Professional Experience
-#let jobs = yaml("/data/experience.yaml").jobs
+#let jobs = yaml("/data/experience.yaml").jobs.filter(j => not j.at("hidden", default: false))
 #let months = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 #let fmt(d) = months.at(int(d.slice(5)) - 1) + " " + d.slice(0, 4)
-#let known = jobs.map(j => j.bullets.map(b => b.id)).flatten()
+// Bullets live on the job, or on each role (shown under that role's title and dates).
+#let bullets-of(x) = x.at("bullets", default: ())
+#let known = jobs.map(j => (bullets-of(j) + j.roles.map(bullets-of).flatten()).map(b => b.id)).flatten()
 #for id in variant.experience { assert(id in known, message: "unknown experience bullet in variant: " + id) }
-// Every job shows (fixed facts). The variant selects and orders its bullets.
+#let pick(bs) = variant.experience.map(id => bs.find(b => b.id == id)).filter(b => b != none)
+// No list at all when nothing is picked: an empty list still adds spacing.
+#let bullet-list(bs) = { let p = pick(bs); if p.len() > 0 { list(..p.map(b => b.text)) } }
+// Every job that is not `hidden` shows, with all its roles (fixed facts). The variant selects and orders its bullets.
 #for j in jobs [
-  #block(above: 0.9em, below: 0.4em)[
-    #for r in j.roles [
+  #for (i, r) in j.roles.enumerate() [
+    #block(above: if i == 0 or bullets-of(r).len() > 0 { 0.9em } else { 0em }, below: 0.4em)[
       *#r.title* \
-      #j.company, #j.location | #fmt(r.start) – #if "end" in r { fmt(r.end) } else [Present] \
+      #j.company, #j.location | #fmt(r.start) – #if "end" in r { fmt(r.end) } else [Present]
     ]
+    #bullet-list(bullets-of(r))
   ]
-  #let bs = variant.experience.map(id => j.bullets.find(b => b.id == id)).filter(b => b != none)
-  #list(..bs.map(b => b.text))
+  #bullet-list(bullets-of(j))
 ]
 
 #let projects = yaml("/data/projects.yaml").projects
@@ -71,23 +76,34 @@
     #let id = if type(e) == str { e } else { e.id }
     #let x = projects.find(x => x.id == id)
     #assert(x != none, message: "unknown project in variant: " + id)
-    #let stack = if type(e) == str { x.stack } else { e.only }
+    #let stack = if type(e) == str or "only" not in e { x.stack } else { e.only }
+    #let all = x.at("bullets", default: ())
+    #let bs = if type(e) == str or "bullets" not in e { all } else { e.bullets.map(id => all.find(b => b.id == id)) }
+    #assert(bs.all(b => b != none), message: "unknown bullet in project " + id)
     #for i in stack { assert(i in x.stack, message: "stack item not in project " + id + ": " + i) }
     #let j = jobs.find(j => j.id == x.job)
     #assert(j != none, message: "unknown job in project " + id + ": " + x.job)
     #block(above: 0.8em, below: 0.8em)[
       *#x.name* – #j.company \
       #x.description \
+      #if bs.len() > 0 { list(..bs.map(b => b.text)) }
       _Stack:_ #stack.join(", ")
     ]
   ]
 ]
 
 == Open Source
-#for r in yaml("/data/open-source.yaml").repos [
+#let repos = yaml("/data/open-source.yaml").repos
+#let known-os = repos.map(r => r.at("bullets", default: ()).map(b => b.id)).flatten()
+#for id in variant.at("open_source", default: ()) { assert(id in known-os, message: "unknown open source bullet in variant: " + id) }
+// Every repo shows. Without `open_source` in the variant, every bullet shows; with it, the listed bullets, in that order.
+#for r in repos [
+  #let all = r.at("bullets", default: ())
+  #let bs = if "open_source" not in variant { all } else { variant.open_source.map(id => all.find(b => b.id == id)).filter(b => b != none) }
   #block(above: 0.8em, below: 0.8em)[
     *#r.name* – #link(r.url)[#strip(r.url)] \
     #r.description \
+    #if bs.len() > 0 { list(..bs.map(b => b.text)) }
     _Stack:_ #r.stack.join(", ")
   ]
 ]
@@ -109,8 +125,8 @@
 == Languages
 #p.languages.map(l => l.name + " (" + l.level + ")").join(" · ")
 
-// Two pages at most (CLAUDE.md, Format). The build fails instead of writing a longer PDF.
+// Five pages at most (temporary; the goal is two) (CLAUDE.md, Format). The build fails instead of writing a longer PDF.
 #context {
   let n = counter(page).final().first()
-  assert(n <= 2, message: "resume has " + str(n) + " pages, max 2: remove bullets or projects in the variant")
+  assert(n <= 5, message: "resume has " + str(n) + " pages, max 5: remove bullets or projects in the variant")
 }

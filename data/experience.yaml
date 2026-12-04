@@ -1,9 +1,11 @@
 # yaml-language-server: $schema=../schema/experience.schema.json
 # FIXED facts: company, location, titles and dates are identical in every variant and on the website.
 # Variants select and order bullets by `id` (resume/variants/*.yaml, key `experience`).
+# Bullets sit on the job, or on each role (shown under that role's title and dates), never both.
 # The website shows every job and every bullet in this order.
 # Dates: YYYY-MM. No `end` means Present.
 # Tense: present for ongoing work in the current job, past for finished work (a POC) and earlier jobs.
+# `hidden: true` keeps a job in the data but hides it in PDFs and on the website.
 # Website: `expanded: true` starts a job's bullets open; default is closed. Titles and dates always show.
 
 jobs:
@@ -11,117 +13,223 @@ jobs:
     company: Openprovider
     location: Rotterdam, Netherlands (Remote)
     expanded: true
+    # Bullets per role: AI-era work as Team Lead, core engineering as Senior Backend Engineer.
+    # Senior Backend Engineer text is the owner's own wording (only missing small words added, on request).
     roles:
-      - { title: Engineering Team Lead (RCP), start: 2025-08 }
-      - { title: Senior Backend Engineer, start: 2024-02, end: 2025-07 }
-    bullets:
-      - id: op-lead
-        text: Leads the Reseller Control Panel (RCP) team through technical decisions, code reviews and mentoring.
-        tags: [lead, review]
-      - id: op-bff
-        text: Builds a TypeScript GraphQL BFF (Node.js) over gRPC contracts across 15 service domains, with Redis caching and rate limits.
-        tags: [backend, typescript, graphql, grpc]
-      - id: op-rcp-ui
-        text: Builds the new RCP UI in React and TypeScript (onboarding, pricing, membership and sandbox pages) with Playwright e2e tests.
-        tags: [frontend, react, typescript, testing]
-      - id: op-go-identity
-        text: Builds an identity-account microservice in Go that connects to the PHP sign-up flows.
-        tags: [backend, go]
-      - id: op-2fa
-        text: Added 2FA by email to the RCP Go authentication service (access-signon) and its gateway, with OTP over RabbitMQ, resend and backup codes.
-        tags: [backend, go, security]
-      - id: op-hubspot
-        text: Extended the Go service (hubspotter) that updates HubSpot CRM from RCP service events to sync all reseller contact and company fields.
-        tags: [backend, go, integration]
-      - id: op-php-services
-        text: Writes PHP 8 services for a B2B reseller platform (domains, DNS, SSL, email) with 6K+ resellers, under ISO 27001.
-        tags: [backend, php]
-      - id: op-vendor-apis
-        text: Integrates vendor APIs (Sectigo, Mailcow) into the reseller platform.
-        tags: [backend, php, integration]
-      - id: op-prod-fixes
-        text: Diagnoses production issues, such as stuck sign-ups and bad SSL vendor data, and repairs data with tested PHP scripts.
-        tags: [backend, php, support]
-      - id: op-mcp-poc
-        text: Built an MCP server POC for RCP that gives AI agents context on the Openprovider API, with quality gates (PHPStan, PHPUnit, php-cs-fixer, Rector).
-        tags: [ai, php, testing]
-      - id: op-agent-rules
-        text: Sets agent rules (CLAUDE.md, .claude/rules) and graph-based code context (graphify MCP) for team repositories.
-        tags: [ai, lead]
+      - title: Engineering Team Lead (RCP)
+        start: 2025-08
+        end: 2026-11
+        bullets:
+          - id: op-lead
+            text: Led the RCP team with technical leadership, project management and team coordination.
+            tags: [lead]
+          - id: op-process
+            text: Owned team communication, quality assurance and process improvements.
+            tags: [lead, review]
+          - id: op-review
+            text: Reviewed backend pull requests, AI-written code included, and approved changes on correctness, not only on passing builds.
+            tags: [backend, lead, review, ai]
+          - id: op-verify
+            text: Verified backend features and API changes, AI-generated code included, before merge to reduce follow-up fixes.
+            tags: [backend, ai, testing]
+          - id: op-ai-cost
+            text: Orchestrated AI tools and parallel agents to deliver backend features, and tracked token and agent cost per completed task.
+            tags: [backend, ai]
+          - id: op-ai-share
+            text: Tracked the share of AI-written versus hand-written code in own work, and flagged when AI output exceeded what the team can review.
+            tags: [ai, review]
+          - id: op-mentor
+            text: Mentored junior and mid-level backend engineers to take ownership of more complex backend tasks.
+            tags: [lead]
+      - title: Senior Backend Engineer
+        start: 2024-02
+        end: 2025-07
+        bullets:
+          - id: op-design
+            text: Designed and developed reliable software solutions for domain business using PHP and Go, ensuring they meet performance and business requirements.
+            tags: [backend, php, go]
+          - id: op-apis
+            text: Built and maintained APIs and backend services that are stable, scalable, and easy for customers and internal teams to integrate with.
+            tags: [backend, integration]
+          - id: op-quality
+            text: Contributed to software quality by actively participating in design discussions, performing thorough code reviews, writing unit tests, fixing defects, and preparing systems for production deployment.
+            tags: [backend, review, testing]
+          - id: op-security
+            text: Implemented strong security practices across all software processes and ensured ongoing compliance with ISO 27001 security standards.
+            tags: [backend, security]
+          - id: op-ood
+            text: Applied object-oriented analysis and design principles to create clean, modular, and maintainable codebases.
+            tags: [backend, practices]
+          - id: op-scale
+            text: Developed software solutions built to scale, remain secure under load, and maintainable over the long term.
+            tags: [backend]
+          - id: op-tools
+            text: Used modern development tools such as GitHub or Bitbucket for source control, JIRA for issue tracking, Jenkins for continuous integration, and Docker for containerization and deployment.
+            tags: [devops, practices]
+          - id: op-agile
+            text: Collaborated in agile environments using methodologies like Scrum or Kanban, with experience or familiarity in practices like Test-Driven Development (TDD) or Behavior-Driven Development (BDD).
+            tags: [practices, testing]
 
   - id: weignyte
     company: Weignyte Limited
     location: Liverpool, UK (Remote)
     expanded: true
     roles:
-      - { title: Senior JavaScript/PHP Engineer (Technical Lead), start: 2023-01, end: 2024-02 }
-      - { title: Senior Symfony/PHP Engineer (Technical Lead), start: 2020-02, end: 2022-12 }
+      - { title: Senior Full Stack Developer, start: 2020-02, end: 2024-02 }
+    # Responsibility text is the owner's own wording, kept verbatim on request (verbs in past tense).
     bullets:
-      - id: wg-care-arch
-        text: Designed the Express REST API and React UI architecture for Health Care System v2.0, a UK care-provider platform.
-        tags: [backend, frontend, javascript, react, lead]
-      - id: wg-care-auth
-        text: Built authentication and role permissions with Express middleware and a React permissions page.
-        tags: [backend, frontend, javascript, security]
-      - id: wg-saas
-        text: Turned a Symfony 5 job-management app into SaaS that runs many customers from one code base.
-        tags: [backend, php, symfony, saas]
-      - id: wg-acl
-        text: Built role-based access control with a custom Symfony Security voter.
-        tags: [backend, php, symfony, security]
-      - id: wg-elasticsearch
-        text: Integrated Elasticsearch to load exam questions faster on an FRCEM exam-prep platform (Symfony 6).
-        tags: [backend, php, symfony, data]
-      - id: wg-stripe
-        text: Integrated Stripe payments (PCI compliant) into the exam-prep platform sign-up and subscription flow.
-        tags: [backend, php, integration]
-      - id: wg-dtap
-        text: Managed DTAP environments, releases and server upgrades on Nginx, PHP-FPM and MariaDB.
-        tags: [devops]
+      - id: wg-design
+        text: Developed comprehensive design and structure for PHP/JavaScript websites and web applications, selecting appropriate frameworks, libraries, and other tools to ensure a robust, scalable, and maintainable product.
+        tags: [backend, frontend, php, javascript, lead]
+      - id: wg-integrations
+        text: Integrated web applications with various systems and services by collaborating with APIs, databases, and third-party services.
+        tags: [backend, integration]
+      - id: wg-performance
+        text: Enhanced web application performance by optimising code, reducing HTTP requests, and improving page load times.
+        tags: [backend, frontend, performance]
       - id: wg-standards
-        text: Set coding standards, reviewed the team's code and mentored junior developers.
+        text: Established and enforced coding standards, guidelines, and best practices to promote consistency and maintainability throughout the codebase.
         tags: [lead, review]
+      - id: wg-testing
+        text: Ensured that web applications were thoroughly tested by creating automated tests, writing test cases, and coordinating with the testing team.
+        tags: [testing]
+      - id: wg-security
+        text: Implemented security measures to protect the application from common vulnerabilities, such as SQL injection, XSS, and CSRF attacks.
+        tags: [backend, security]
+      - id: wg-dtap
+        text: Managed projects, their environments (DTAP), and executed releases and server upgrades.
+        tags: [devops, lead]
+      - id: wg-cicd
+        text: Implemented and maintained CI/CD pipelines to ensure smooth and automated deployment of code changes to production environments.
+        tags: [devops]
+      - id: wg-git
+        text: Utilised version control systems like Git effectively, ensuring proper branching, merging, and collaboration with other developers.
+        tags: [practices]
+      - id: wg-agile
+        text: Adhered to an Agile/Scrum framework-based software development life cycle.
+        tags: [practices]
+      - id: wg-ux
+        text: Collaborated with UX/UI designers to create user-friendly and visually appealing interfaces that enhanced user experience.
+        tags: [frontend]
+      - id: wg-estimates
+        text: Collaborated with project managers to estimate project timelines, provide technical insights, and communicate potential risks and challenges. Conducted feasibility studies to assist project managers and stakeholders in identifying suitable solutions.
+        tags: [lead]
+      - id: wg-review
+        text: Reviewed development team's code to ensure adherence to established standards and guidelines and provided constructive feedback and recommendations for improvement.
+        tags: [lead, review]
+      - id: wg-docs
+        text: Documented web application design, architecture, and code through creation of technical documentation, user guides, and other relevant materials.
+        tags: [practices]
+      - id: wg-mentor
+        text: Offered mentorship and support to junior developers, fostering their growth and development of skills.
+        tags: [lead]
+      - id: wg-learning
+        text: Kept up-to-date with the latest trends, technologies, and best practices in PHP/JavaScript development and applied this knowledge to improve the application development process.
+        tags: [practices]
 
   - id: almighty
     company: Almighty Software Pvt. Ltd.
     location: Rajkot, India
     expanded: true
     roles:
-      - { title: Senior Symfony/PHP Engineer, start: 2012-01, end: 2020-02 }
+      - { title: Senior Symfony/PHP Developer, start: 2012-01, end: 2020-01 }
+    # Responsibility text is the owner's own wording (only missing to/for/at added, on request).
     bullets:
-      - id: am-classifieds
-        text: Built classified-marketplace solutions for clients on a proprietary Symfony and LEMP platform.
+      - id: am-platform
+        text: Utilised proprietary platforms built on Symfony and LEMP stack to construct solutions within classified marketplace domain.
         tags: [backend, php, symfony]
+      - id: am-custom
+        text: Developed and maintained custom requirements for clients.
+        tags: [backend, php]
+      - id: am-agile
+        text: Adhered to Agile/Scrum framework software development life cycle (SDLC).
+        tags: [practices]
+      - id: am-team
+        text: Engaged in effective team communication and collaboration.
+        tags: [practices]
       - id: am-releases
-        text: Managed projects and releases, ran peer code reviews and guided junior developers.
+        text: Managed projects and executed releases.
+        tags: [lead, devops]
+      - id: am-feasibility
+        text: Conducted feasibility studies to assist project managers and stakeholders in arriving at solutions.
+        tags: [lead]
+      - id: am-review
+        text: Performed peer code review, retrospectives, and ideation sessions.
         tags: [lead, review]
+      - id: am-mentor
+        text: Provided guidance to junior developers in resolving issues.
+        tags: [lead]
 
   - id: ace-infoway
     company: Ace Infoway Pvt. Ltd.
     location: Rajkot, India
     roles:
-      - { title: PHP Engineer, start: 2010-01, end: 2011-12 }
+      - { title: PHP Developer, start: 2010-01, end: 2011-12 }
+    # Responsibility text is the owner's own wording (only missing with/to/of added, on request).
     bullets:
       - id: ace-php
-        text: Built web applications in core PHP and CMS websites on WordPress and Joomla.
+        text: Developed web applications and websites using core PHP programming language.
         tags: [backend, php]
+      - id: ace-uiux
+        text: Collaborated with project managers to define UI/UX requirements and developed comprehensive solutions.
+        tags: [frontend]
+      - id: ace-cms
+        text: Created CMS websites using WordPress and Joomla platforms.
+        tags: [php, cms]
+      - id: ace-maintenance
+        text: Performed website and web application maintenance in core PHP, including bug fixing, feature extension, and server updates.
+        tags: [backend, php]
+      - id: ace-templates
+        text: Assisted designers with PHP templates to ensure effective implementation of website designs.
+        tags: [frontend, php]
+      - id: ace-mentor
+        text: Provided guidance and mentorship to junior team members, including bug fixing, problem resolution, and skill development.
+        tags: [lead]
 
   - id: lcc
+    hidden: true
     company: LCC Computer Academy
     location: Rajkot, India
     roles:
       - { title: Computer Trainer, start: 2009-01, end: 2010-11 }
+    # Responsibility text is the owner's own wording (only missing small words added, on request).
     bullets:
       - id: lcc-teach
-        text: Taught PHP, JavaScript, C and C++ programming.
+        text: Instructed individuals in programming languages PHP, JavaScript, C, and C++.
         tags: [teaching]
+      - id: lcc-software
+        text: Delivered instructional sessions on software applications including MS-Office, Tally accounting software, and others.
+        tags: [teaching]
+      - id: lcc-ccc
+        text: Provided comprehensive training to government officials on the fundamentals of CCC.
+        tags: [teaching]
+      - id: lcc-lectures
+        text: Delivered motivational lectures on the topic of mind power.
+        tags: [teaching]
+      - id: lcc-mentor
+        text: Provided guidance and mentorship to students seeking to enhance their professional skill set.
+        tags: [teaching, lead]
 
   - id: devi
+    hidden: true
     company: Devi Electronics
     location: Rajkot, India
     roles:
       - { title: Service Engineer, start: 2006-05, end: 2008-12 }
+    # Responsibility text is the owner's own wording, kept verbatim on request (verbs in past tense).
     bullets:
       - id: devi-payroll
-        text: Installed and customised FoxPro attendance and payroll software, with custom reports for clients.
+        text: Administered and managed attendance and payroll software created using FoxPro language.
+        tags: [support]
+      - id: devi-custom
+        text: Created customized solutions for clients and implemented them.
+        tags: [support]
+      - id: devi-reports
+        text: Designed customized reports to meet clients' needs.
+        tags: [support]
+      - id: devi-install
+        text: Installed and configured attendance and payroll software.
+        tags: [support]
+      - id: devi-repair
+        text: Provided maintenance and repair services for attendance machines.
         tags: [support]

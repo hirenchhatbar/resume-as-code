@@ -36,14 +36,15 @@ const skills = defineCollection({
 const month = z.string().regex(/^\d{4}-\d{2}$/);
 const experience = defineCollection({
   loader: file('../data/experience.yaml', {
-    parser: (text) => (load(text) as { jobs: object[] }).jobs.map((j, order) => ({ ...j, order })),
+    // `hidden: true` jobs are dropped here, so no page shows them.
+    parser: (text) => (load(text) as { jobs: { hidden?: boolean }[] }).jobs.filter((j) => !j.hidden).map((j, order) => ({ ...j, order })),
   }),
   schema: z.object({
     order: z.number(),
     company: z.string(),
     location: z.string(),
-    roles: z.array(z.object({ title: z.string(), start: month, end: month.optional() })),
-    bullets: z.array(z.object({ text: z.string() })),
+    roles: z.array(z.object({ title: z.string(), start: month, end: month.optional(), bullets: z.array(z.object({ text: z.string() })).default([]) })),
+    bullets: z.array(z.object({ text: z.string() })).default([]),
     expanded: z.boolean().default(false),
   }),
 });
@@ -59,6 +60,7 @@ const projects = defineCollection({
     job: reference('experience'),
     description: z.string(),
     stack: z.array(z.string()),
+    bullets: z.array(z.object({ text: z.string() })).default([]),
     featured: z.boolean().default(false),
     expanded: z.boolean().default(false),
   }),
@@ -69,7 +71,7 @@ const openSource = defineCollection({
   loader: file('../data/open-source.yaml', {
     parser: (text) => (load(text) as { repos: object[] }).repos.map((r, order) => ({ ...r, order })),
   }),
-  schema: z.object({ order: z.number(), name: z.string(), url: z.url(), description: z.string(), stack: z.array(z.string()), expanded: z.boolean().default(false) }),
+  schema: z.object({ order: z.number(), name: z.string(), url: z.url(), description: z.string(), stack: z.array(z.string()), bullets: z.array(z.object({ text: z.string() })).default([]), expanded: z.boolean().default(false) }),
 });
 
 // education.yaml: one object with two lists, wrapped as a single entry with id "education".

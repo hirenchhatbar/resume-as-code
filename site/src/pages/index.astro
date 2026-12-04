@@ -85,9 +85,19 @@ const sections = ['Summary', 'Technical Skills', 'Professional Experience', 'Pro
               </>
             ))}
           </summary>
-          <ul>
-            {j.data.bullets.map((b) => <li>{b.text}</li>)}
-          </ul>
+          {j.data.roles.filter((r) => r.bullets.length > 0).map((r) => (
+            <>
+              <h4>{r.title}</h4>
+              <ul>
+                {r.bullets.map((b) => <li>{b.text}</li>)}
+              </ul>
+            </>
+          ))}
+          {j.data.bullets.length > 0 && (
+            <ul>
+              {j.data.bullets.map((b) => <li>{b.text}</li>)}
+            </ul>
+          )}
         </details>
       </article>
     ))}
@@ -96,7 +106,7 @@ const sections = ['Summary', 'Technical Skills', 'Professional Experience', 'Pro
   <section id="section-4">
     <h2>4. Projects</h2>
     {projects.filter((x) => x.data.featured).map((x) => (
-      <Entry name={x.data.name} sub={company(x.data.job.id)} description={x.data.description} stack={x.data.stack} expanded={x.data.expanded} />
+      <Entry name={x.data.name} sub={company(x.data.job.id)} description={x.data.description} bullets={x.data.bullets} stack={x.data.stack} expanded={x.data.expanded} />
     ))}
     <p class="more"><a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/projects/`}>All projects ({projects.length})</a></p>
   </section>
@@ -104,7 +114,7 @@ const sections = ['Summary', 'Technical Skills', 'Professional Experience', 'Pro
   <section id="section-5">
     <h2>5. Open Source</h2>
     {repos.map((r) => (
-      <Entry name={r.data.name} url={r.data.url} description={r.data.description} stack={r.data.stack} expanded={r.data.expanded} />
+      <Entry name={r.data.name} url={r.data.url} description={r.data.description} bullets={r.data.bullets} stack={r.data.stack} expanded={r.data.expanded} />
     ))}
   </section>
 

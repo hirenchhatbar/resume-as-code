@@ -13,7 +13,7 @@ Build the owner's resumes from one source of data. Each resume must be:
 
 - **Honest**: every fact is true and can be checked.
 - **Transparent**: location, work mode, dates and titles are stated plainly.
-- **Simple**: one column, plain words, two pages at most.
+- **Simple**: one column, plain words, five pages at most for now (the goal is two).
 - **Impressive**: strong, specific evidence, never inflated claims.
 
 ## Directory layout
@@ -58,11 +58,14 @@ Zod drops every other field, so private values never reach the website. Keep it 
 1. Header: name, location, work mode, timezone, contact, links (`data/profile.yaml`)
 2. Summary: headline + 3 lines, chosen per variant
 3. Technical Skills: grouped (`data/skills.yaml`)
-4. Professional Experience: employer work (`data/experience.yaml`)
+4. Professional Experience: employer work (`data/experience.yaml`). A job with `hidden: true`
+   stays in the data but shows in no PDF and not on the website.
 5. Projects: employer projects, linked to a job by its `id` (`data/projects.yaml`). Three at most
    per variant (the variant schema enforces it). The website home page shows the projects with
    `featured: true` and links to an All projects page with every project.
-6. Open Source: the owner's own public repos only (`data/open-source.yaml`)
+   Project `bullets` list the actual work done. Experience bullets list responsibilities.
+6. Open Source: the owner's own public repos only (`data/open-source.yaml`). Repo `bullets` list
+   the actual work done. A variant selects them with `open_source` (bullet ids). The website shows all.
 7. Education: degrees (`data/education.yaml`)
 8. Certifications (`data/education.yaml`)
 9. Languages (`data/profile.yaml`)
@@ -108,6 +111,12 @@ Not included: hobbies, "about me", chat IDs (Skype etc.), raw IP links.
 - Describe specialist work in the terms that target employers use (see the brief).
 - Use present tense for ongoing work in the current role. Use past tense for finished work
   (for example a POC) and for earlier roles.
+- Tense follows the role dates. A role with an `end` date is finished: all its bullets, and
+  every summary line about it, use past tense. When a role ends, change its tense in the same
+  edit, everywhere (`data/experience.yaml`, `data/projects.yaml`, `data/profile.yaml`,
+  `resume/variants/`).
+- This also applies to text the owner supplies word for word: change only the verbs to past
+  tense, and keep every other word.
 - Skill items (`data/skills.yaml` and variant `only` lists) use sentence case: capital first
   letter, later words lowercase (`Docker compose`, `GitHub actions`, `Arch linux`, `Zsh`).
   Keep acronyms in capitals (`PHP`, `AWS`, `Argo CD`). Keep the casing of names that have
@@ -125,7 +134,7 @@ Not included: hobbies, "about me", chat IDs (Skype etc.), raw IP links.
   `Company, City, Country | dates`.
 - Phone in international format. File name: `<First>-<Last>-<Role>.pdf` (the Makefile
   builds it from `name` in `data/profile.yaml` and the variant file name).
-- Two pages at most for every variant. `resume/template.typ` fails the build on a third page.
+- Five pages at most for every variant, for now (the goal is two). `resume/template.typ` fails the build on a sixth page.
   To fit, remove or shorten bullets, projects or skills in the variant. Never shrink the font,
   margins or spacing to fit.
 

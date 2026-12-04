@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=../../schema/variant.schema.json
 headline: Forward Deployed Engineer – Backend and Integrations
 summary:
-  - Turns reseller problems into product changes on a B2B domain platform with 6K+ resellers.
-  - Diagnoses production issues, such as stuck sign-ups and bad SSL vendor data, and ships fixes that restore onboarding.
-  - Connects vendor APIs (Sectigo, Mailcow) and builds end-to-end features in PHP, Go, TypeScript and React.
+  - Turned reseller problems into product changes on a B2B domain platform with 6K+ resellers.
+  - Diagnosed production issues, such as stuck sign-ups and bad SSL vendor data, and shipped fixes that restored onboarding.
+  - Connected vendor APIs (Sectigo, Mailcow) and built end-to-end features in PHP, Go, TypeScript and React.
 skills:
   - ai
   - ai-apps
@@ -16,20 +16,53 @@ skills:
   - practices
   - environment
 experience:
-  - op-prod-fixes
-  - op-vendor-apis
-  - op-rcp-ui
-  - op-php-services
-  - op-go-identity
   - op-lead
-  - wg-saas
-  - wg-stripe
-  - wg-care-arch
-  - wg-standards
-  - am-classifieds
+  - op-process
+  - op-review
+  - op-verify
+  - op-ai-cost
+  - op-ai-share
+  - op-mentor
+  - op-apis
+  - wg-integrations
+  - wg-estimates
+  - wg-ux
+  - wg-review
+  - am-platform
   - am-releases
   - ace-php
+  - op-design
+  - op-quality
+  - op-security
+  - op-ood
+  - op-scale
+  - op-tools
+  - op-agile
+  - wg-design
+  - wg-performance
+  - wg-standards
+  - wg-testing
+  - wg-security
+  - wg-dtap
+  - wg-cicd
+  - wg-git
+  - wg-agile
+  - wg-docs
+  - wg-mentor
+  - wg-learning
+  - am-custom
+  - am-agile
+  - am-team
+  - am-feasibility
+  - am-review
+  - am-mentor
+  - ace-uiux
+  - ace-cms
+  - ace-maintenance
+  - ace-templates
+  - ace-mentor
 projects:
-  - rcp
+  - { id: rcp, bullets: [rcp-bff, rcp-email-2fa, rcp-email-verification, rcp-frontend, rcp-mailjet, rcp-gst-validation, rcp-mailbox-quota, rcp-plesk-els, rcp-operation-fee, rcp-ssl-lifetime] }
   - job-management-saas
   - exam-revision-platform
+open_source: [cade-attention, cade-review-panes, cade-workspace, cade-daemon, cade-config, cade-build]

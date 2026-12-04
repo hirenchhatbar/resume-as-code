@@ -2,7 +2,7 @@
 headline: Backend Engineer – AI-Assisted Development
 summary:
   - Built an MCP server POC for RCP at Openprovider with quality gates on AI-written code (PHPStan, PHPUnit, php-cs-fixer, Rector).
-  - Sets the agent rules (CLAUDE.md, .claude/rules) and graph-based code context (graphify MCP) for team repos.
+  - Set the agent rules (CLAUDE.md, .claude/rules) and graph-based code context (graphify MCP) for team repos.
   - Built cade, a terminal ADE in Go for Claude Code agents, and verifies AI-assisted changes before merge.
 skills:
   - ai
@@ -16,16 +16,51 @@ skills:
   - practices
   - environment
 experience:
-  - op-mcp-poc
-  - op-agent-rules
   - op-lead
-  - op-bff
-  - op-go-identity
-  - op-php-services
-  - wg-care-arch
-  - wg-saas
+  - op-process
+  - op-ai-cost
+  - op-review
+  - op-verify
+  - op-ai-share
+  - op-mentor
+  - op-quality
+  - wg-review
   - wg-standards
-  - am-classifieds
+  - wg-cicd
+  - am-platform
   - ace-php
+  - op-design
+  - op-apis
+  - op-security
+  - op-ood
+  - op-scale
+  - op-tools
+  - op-agile
+  - wg-design
+  - wg-integrations
+  - wg-performance
+  - wg-testing
+  - wg-security
+  - wg-dtap
+  - wg-git
+  - wg-agile
+  - wg-ux
+  - wg-estimates
+  - wg-docs
+  - wg-mentor
+  - wg-learning
+  - am-custom
+  - am-agile
+  - am-team
+  - am-releases
+  - am-feasibility
+  - am-review
+  - am-mentor
+  - ace-uiux
+  - ace-cms
+  - ace-maintenance
+  - ace-templates
+  - ace-mentor
 projects:
-  - rcp
+  - { id: rcp, bullets: [rcp-bff, rcp-email-2fa, rcp-mailjet, rcp-ssl-lifetime, rcp-frontend, rcp-email-verification, rcp-gst-validation, rcp-mailbox-quota, rcp-plesk-els, rcp-operation-fee] }
+open_source: [cade-attention, cade-review-panes, cade-workspace, cade-daemon, cade-config, cade-build]

@@ -10,3 +10,23 @@ repos:
     description: Terminal ADE for Claude Code that shows projects and sessions as a tree beside the real claude CLI.
     stack: [Go, Vaxis (TUI), Docker, Make]
     expanded: true
+    bullets:
+      - id: cade-workspace
+        text: Built a keyboard-driven terminal workspace in Go that runs many Claude Code sessions across projects from one screen. Added a project sidebar (star, rename, reorder, collapse, colours), fuzzy search and AI-written session titles.
+        tags: [go, ai, tui]
+      - id: cade-daemon
+        text: Designed a client/server split. A background daemon (cade --serve) keeps sessions running after the UI exits or crashes, and can run as a systemd user service. It streams screen frames over a Unix socket with flow control, so a slow client is never flooded.
+        tags: [go, backend, architecture]
+      - id: cade-attention
+        text: Built attention routing for parallel AI agent sessions. When a background session rings the terminal bell, Cade marks it in the sidebar and sends a desktop notification. One key jumps to the session that has waited longest.
+        tags: [go, ai, agent-orchestration]
+      - id: cade-review-panes
+        text: Added a shell, an editor and a live git diff (side by side or unified) beside each session, in split or zoomed layouts, so AI-written changes are checked before commit.
+        tags: [go, ai, code-review]
+      # TODO: confirm the theme count (11, from the README) and the per-project Claude account.
+      - id: cade-config
+        text: Made configuration fail safe. cade --check lists YAML errors with "did you mean" hints, and a bad theme falls back to the default with a notice. Added 11 themes, a Claude account per project and a mobile layout for SSH from a phone.
+        tags: [go, ux]
+      - id: cade-build
+        text: Ships static binaries (CGO_ENABLED=0) and distroless Docker images. Every build and test runs through make in Docker. Keeps a vendored fork of the vaxis TUI library to ship fixes before upstream releases them.
+        tags: [go, devops, docker]

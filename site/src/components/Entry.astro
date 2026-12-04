@@ -1,15 +1,16 @@
 ---
-// One project or repo: the heading toggles the description and stack (native <details>, no JS).
+// One project or repo: the heading toggles the description, bullets and stack (native <details>, no JS).
 interface Props {
   name: string;
   sub?: string;
   url?: string;
   description: string;
   stack: string[];
+  bullets?: { text: string }[];
   expanded: boolean;
   level?: 'h2' | 'h3';
 }
-const { name, sub, url, description, stack, expanded, level: H = 'h3' } = Astro.props;
+const { name, sub, url, description, stack, bullets = [], expanded, level: H = 'h3' } = Astro.props;
 ---
 
 <article>
@@ -17,6 +18,7 @@ const { name, sub, url, description, stack, expanded, level: H = 'h3' } = Astro.
     <summary><H>{name}</H>{sub && <span class="job">{sub}</span>}</summary>
     {url && <p class="job"><a href={url} target="_blank" rel="noopener">{url.replace(/^https:\/\//, '')}</a></p>}
     <p>{description}</p>
+    {bullets.length > 0 && <ul>{bullets.map((b) => <li>{b.text}</li>)}</ul>}
     <p>Stack: {stack.join(', ')}</p>
   </details>
 </article>

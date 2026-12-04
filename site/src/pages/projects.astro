@@ -28,7 +28,7 @@ const description = `All ${projects.length} employer projects by ${p.name}, ${p.
   {groups.map((g) => (
     <section>
       <h2>{g.company}</h2>
-      {g.items.map((x) => <Entry name={x.data.name} description={x.data.description} stack={x.data.stack} expanded={x.data.expanded} />)}
+      {g.items.map((x) => <Entry name={x.data.name} description={x.data.description} bullets={x.data.bullets} stack={x.data.stack} expanded={x.data.expanded} />)}
     </section>
   ))}
 </Base>

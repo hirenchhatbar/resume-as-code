@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../schema/variant.schema.json
 headline: Senior Golang Engineer – Backend Services, gRPC
 summary:
-  - Builds an identity-account microservice in Go that connects to PHP sign-up flows at Openprovider.
-  - Calls gRPC contracts across 15 service domains from a TypeScript GraphQL BFF.
+  - Built an identity-account microservice in Go that connects to PHP sign-up flows at Openprovider.
+  - Called gRPC contracts across 15 service domains from a TypeScript GraphQL BFF.
   - Writes Go tools in public (cade, hirectl), backed by 21 years of experience.
 skills:
   - ai
@@ -15,17 +15,51 @@ skills:
   - practices
   - environment
 experience:
-  - op-go-identity
-  - op-2fa
-  - op-hubspot
-  - op-bff
   - op-lead
-  - op-prod-fixes
-  - op-agent-rules
-  - wg-saas
-  - wg-elasticsearch
-  - wg-standards
-  - am-classifieds
+  - op-process
+  - op-review
+  - op-verify
+  - op-ai-cost
+  - op-ai-share
+  - op-mentor
+  - op-design
+  - op-apis
+  - op-security
+  - wg-integrations
+  - wg-cicd
+  - wg-review
+  - am-platform
   - ace-php
+  - op-quality
+  - op-ood
+  - op-scale
+  - op-tools
+  - op-agile
+  - wg-design
+  - wg-performance
+  - wg-standards
+  - wg-testing
+  - wg-security
+  - wg-dtap
+  - wg-git
+  - wg-agile
+  - wg-ux
+  - wg-estimates
+  - wg-docs
+  - wg-mentor
+  - wg-learning
+  - am-custom
+  - am-agile
+  - am-team
+  - am-releases
+  - am-feasibility
+  - am-review
+  - am-mentor
+  - ace-uiux
+  - ace-cms
+  - ace-maintenance
+  - ace-templates
+  - ace-mentor
 projects:
   - { id: rcp, only: [Go, gRPC, gRPC-Gateway, PostgreSQL, RabbitMQ, SQLBoiler, GORM, Redis, HubSpot CRM] }
+open_source: [cade-daemon, cade-attention, cade-build, cade-workspace, cade-review-panes, cade-config]
