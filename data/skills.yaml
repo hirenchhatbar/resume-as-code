@@ -6,7 +6,7 @@
 groups:
   - id: ai
     name: AI-Assisted Development
-    items: [Claude CLI, Loop engineering, Harness engineering, ADLC, ADE tooling, Agent rules (CLAUDE.md, AGENTS.md), Quality gates on AI-written code, Gemini CLI, Ollama, ChatGPT, Jules]
+    items: [Claude CLI, Loop engineering, Harness engineering, Software factory, ADLC, ADE tooling, Agent rules (CLAUDE.md, AGENTS.md), Quality gates on AI-written code, Gemini CLI, Ollama, ChatGPT, Jules]
 
   - id: ai-apps
     name: AI Application Development
@@ -43,7 +43,7 @@ groups:
 
   - id: practices
     name: Practices
-    items: [ISO 27001, Agile, Scrum, Kanban, Code review, SOLID, Jira, Technical leadership, Project management, Team coordination, Mentoring, Communication, Quality assurance, Process improvement]
+    items: [ISO 27001, Agile, Scrum, Kanban, Code review, SOLID, KISS, DRY, YAGNI, GRASP, Design patterns (singleton, factory, event listener), Jira, Technical leadership, Project management, Team coordination, Mentoring, Communication, Quality assurance, Process improvement]
 
   - id: environment
     name: Development Environment
