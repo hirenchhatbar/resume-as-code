@@ -14,10 +14,8 @@ skills:
   - caching
   - devops
   - practices
-  - environment
 experience:
   - op-lead
-  - op-process
   - op-review
   - op-verify
   - op-ai-cost
@@ -25,44 +23,11 @@ experience:
   - op-mentor
   - op-apis
   - wg-integrations
-  - wg-estimates
-  - wg-ux
-  - wg-review
   - am-platform
-  - am-releases
-  - ace-php
   - op-design
-  - op-quality
   - op-security
-  - op-ood
-  - op-scale
-  - op-tools
-  - op-agile
   - wg-design
-  - wg-performance
-  - wg-standards
-  - wg-testing
-  - wg-security
-  - wg-dtap
-  - wg-cicd
-  - wg-git
-  - wg-agile
-  - wg-docs
-  - wg-mentor
-  - wg-learning
-  - am-custom
-  - am-agile
-  - am-team
-  - am-feasibility
-  - am-review
-  - am-mentor
-  - ace-uiux
-  - ace-cms
-  - ace-maintenance
-  - ace-templates
-  - ace-mentor
 projects:
-  - { id: rcp, bullets: [rcp-bff, rcp-email-2fa, rcp-email-verification, rcp-frontend, rcp-mailjet, rcp-gst-validation, rcp-mailbox-quota, rcp-plesk-els, rcp-operation-fee, rcp-ssl-lifetime] }
-  - job-management-saas
-  - exam-revision-platform
-open_source: [cade-attention, cade-review-panes, cade-workspace, cade-daemon, cade-config, cade-build]
+  - { id: rcp, only: [TypeScript, Node.js, GraphQL, gRPC, PHP, Go, RabbitMQ, HubSpot CRM, OTP Engine, Mailjet, Satis, Elasticsearch], bullets: [rcp-bff, rcp-mailjet, rcp-email-2fa, rcp-email-verification, rcp-gst-validation] }
+  - { id: job-management-saas, bullets: [jm-saas, jm-acl, jm-notifications] }
+open_source: [cade-attention, cade-review-panes]

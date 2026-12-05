@@ -9,16 +9,30 @@
 #set text(font: sys.inputs.at("font", default: "Libertinus Serif"), size: float(sys.inputs.at("size", default: "10.5")) * 1pt, lang: "en")
 #set par(justify: false, leading: 0.55em)
 
+#let strip(url) = url.replace(regex("^https://(www\.)?"), "")
+
+// Website sub-pages with the full lists, linked at the right of their section heading.
+// The heading text stays standard (ATS). Base URL: the `Website` link in data/profile.yaml.
+#let site = p.links.find(l => l.label == "Website")
+#assert(site != none, message: "data/profile.yaml needs a links entry with label Website")
+#let more = (
+  "Professional Experience": ("All experience", "experience/"),
+  "Projects": ("All projects", "projects/"),
+)
 #show heading.where(level: 2): it => block(above: 1.2em, below: 0.6em)[
   #upper(it.body)
+  #let m = more.at(it.body.text, default: none)
+  #if m != none {
+    let url = site.url.trim("/", at: end) + "/" + m.at(1)
+    h(1fr)
+    text(size: 0.9em, weight: "regular")[#m.at(0) (#link(url)[#strip(url).trim("/", at: end)])]
+  }
   #v(-0.6em)
   #line(length: 100%, stroke: 0.5pt)
 ]
 
 // From .env via the Makefile (--input phone=...). Never stored in data/.
 #let phone = sys.inputs.at("phone", default: none)
-
-#let strip(url) = url.replace(regex("^https://(www\.)?"), "")
 
 // Header: looser line spacing than the body.
 #block(below: 1.4em)[
@@ -92,11 +106,13 @@
   ]
 ]
 
-== Open Source
 #let repos = yaml("/data/open-source.yaml").repos
 #let known-os = repos.map(r => r.at("bullets", default: ()).map(b => b.id)).flatten()
 #for id in variant.at("open_source", default: ()) { assert(id in known-os, message: "unknown open source bullet in variant: " + id) }
-// Every repo shows. Without `open_source` in the variant, every bullet shows; with it, the listed bullets, in that order.
+// `open_source: []` hides the section. Otherwise every repo shows. Without `open_source` in the variant,
+// every bullet shows; with it, the listed bullets, in that order.
+#if variant.at("open_source", default: none) != () [
+== Open Source
 #for r in repos [
   #let all = r.at("bullets", default: ())
   #let bs = if "open_source" not in variant { all } else { variant.open_source.map(id => all.find(b => b.id == id)).filter(b => b != none) }
@@ -106,6 +122,7 @@
     #if bs.len() > 0 { list(..bs.map(b => b.text)) }
     _Stack:_ #r.stack.join(", ")
   ]
+]
 ]
 
 #let edu = yaml("/data/education.yaml")
@@ -125,8 +142,8 @@
 == Languages
 #p.languages.map(l => l.name + " (" + l.level + ")").join(" · ")
 
-// Five pages at most (temporary; the goal is two) (CLAUDE.md, Format). The build fails instead of writing a longer PDF.
+// Two pages at most (CLAUDE.md, Format). The build fails instead of writing a longer PDF.
 #context {
   let n = counter(page).final().first()
-  assert(n <= 5, message: "resume has " + str(n) + " pages, max 5: remove bullets or projects in the variant")
+  assert(n <= 2, message: "resume has " + str(n) + " pages, max 2: remove bullets or projects in the variant")
 }

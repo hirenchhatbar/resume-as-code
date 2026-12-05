@@ -15,10 +15,8 @@ skills:
   - caching
   - devops
   - practices
-  - environment
 experience:
   - op-lead
-  - op-process
   - op-review
   - op-verify
   - op-ai-cost
@@ -27,43 +25,12 @@ experience:
   - op-apis
   - wg-design
   - wg-integrations
-  - wg-security
-  - wg-review
   - am-platform
-  - ace-php
   - op-design
-  - op-quality
   - op-security
-  - op-ood
-  - op-scale
-  - op-tools
-  - op-agile
-  - wg-performance
-  - wg-standards
   - wg-testing
-  - wg-dtap
   - wg-cicd
-  - wg-git
-  - wg-agile
-  - wg-ux
-  - wg-estimates
-  - wg-docs
-  - wg-mentor
-  - wg-learning
-  - am-custom
-  - am-agile
-  - am-team
-  - am-releases
-  - am-feasibility
-  - am-review
-  - am-mentor
-  - ace-uiux
-  - ace-cms
-  - ace-maintenance
-  - ace-templates
-  - ace-mentor
 projects:
-  - { id: rcp, bullets: [rcp-bff, rcp-frontend, rcp-email-verification, rcp-email-2fa, rcp-mailjet, rcp-gst-validation, rcp-mailbox-quota, rcp-plesk-els, rcp-operation-fee, rcp-ssl-lifetime] }
-  - job-management-saas
-  - care-preference-v2
-open_source: [cade-daemon, cade-attention, cade-workspace, cade-review-panes, cade-config, cade-build]
+  - { id: rcp, bullets: [rcp-bff, rcp-frontend, rcp-email-verification, rcp-email-2fa, rcp-mailjet] }
+  - { id: care-preference-v2, bullets: [cp2-auth, cp2-nova-ui, cp2-nova] }
+open_source: []

@@ -57,7 +57,7 @@
       }
     },
     "open_source": {
-      "description": "Bullet ids from data/open-source.yaml, in display order within each repo. Every repo shows. Omit to show all bullets; [] for none.",
+      "description": "Bullet ids from data/open-source.yaml, in display order within each repo. Every repo shows. Omit to show all bullets; [] hides the Open Source section.",
       "type": "array",
       "uniqueItems": true,
       "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }

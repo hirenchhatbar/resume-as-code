@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../schema/variant.schema.json
 headline: Senior Golang Engineer – Backend Services, gRPC
 summary:
-  - Built an identity-account microservice in Go that connects to PHP sign-up flows at Openprovider.
-  - Called gRPC contracts across 15 service domains from a TypeScript GraphQL BFF.
+  - Built an identity-account microservice in Go at Openprovider.
+  - Called gRPC contracts across 15 service domains.
   - Writes Go tools in public (cade, hirectl), backed by 21 years of experience.
 skills:
   - ai
@@ -13,53 +13,16 @@ skills:
   - caching
   - devops
   - practices
-  - environment
 experience:
   - op-lead
-  - op-process
   - op-review
   - op-verify
   - op-ai-cost
   - op-ai-share
   - op-mentor
-  - op-design
   - op-apis
   - op-security
-  - wg-integrations
-  - wg-cicd
-  - wg-review
-  - am-platform
-  - ace-php
   - op-quality
-  - op-ood
-  - op-scale
-  - op-tools
-  - op-agile
-  - wg-design
-  - wg-performance
-  - wg-standards
-  - wg-testing
-  - wg-security
-  - wg-dtap
-  - wg-git
-  - wg-agile
-  - wg-ux
-  - wg-estimates
-  - wg-docs
-  - wg-mentor
-  - wg-learning
-  - am-custom
-  - am-agile
-  - am-team
-  - am-releases
-  - am-feasibility
-  - am-review
-  - am-mentor
-  - ace-uiux
-  - ace-cms
-  - ace-maintenance
-  - ace-templates
-  - ace-mentor
 projects:
-  - { id: rcp, only: [Go, gRPC, gRPC-Gateway, PostgreSQL, RabbitMQ, SQLBoiler, GORM, Redis, HubSpot CRM] }
-open_source: [cade-daemon, cade-attention, cade-build, cade-workspace, cade-review-panes, cade-config]
+  - { id: rcp, only: [Go, gRPC, gRPC-Gateway, PostgreSQL, RabbitMQ, SQLBoiler, GORM, Redis, HubSpot CRM], bullets: [rcp-email-2fa, rcp-email-verification] }
+open_source: [cade-daemon, cade-attention, cade-build]
