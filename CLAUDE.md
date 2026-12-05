@@ -41,6 +41,7 @@ make resume                     # build every variant into resume/out/
 make resume V=<variant>         # build one variant (file name in resume/variants/, no .yaml)
 make resume FONT="Inter"        # use a font from resume/fonts/ (Inter, IBM Plex Sans, Source Sans 3)
 make resume SIZE=10             # body font size in pt (default 10.5)
+make resume NAME_SIZE=24 HEADING_SIZE=12 LEADING=0.65 MARGIN_X=1.0 MARGIN_Y=1.0  # name, heading size in pt; line gap in em; margins in cm
 make resume-watch V=<variant>   # rebuild one PDF on save
 make install                    # install site dependencies
 make dev                        # dev server on http://localhost:4321

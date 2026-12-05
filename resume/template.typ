@@ -4,10 +4,16 @@
 #let variant = yaml("/resume/variants/" + sys.inputs.at("variant") + ".yaml")
 
 #set document(title: p.name + " – " + variant.headline, author: p.name)
-#set page(paper: "a4", margin: (x: 1.8cm, y: 1.6cm))
-// Font and body size from the Makefile (FONT=..., files in resume/fonts/; SIZE=... in pt). Libertinus Serif is built into Typst.
-#set text(font: sys.inputs.at("font", default: "Libertinus Serif"), size: float(sys.inputs.at("size", default: "10.5")) * 1pt, lang: "en")
-#set par(justify: false, leading: 0.55em)
+// Styling from the Makefile (FONT=..., files in resume/fonts/; SIZE, NAME_SIZE, HEADING_SIZE in pt; LEADING in em;
+// MARGIN_X, MARGIN_Y in cm).
+// Libertinus Serif is built into Typst. Defaults keep the original layout.
+#let opt(key, default) = float(sys.inputs.at(key, default: str(default)))
+#let body-size = opt("size", 10.5) * 1pt
+#let name-size = opt("name_size", 20) * 1pt
+#let heading-size = opt("heading_size", body-size / 1pt) * 1pt
+#set page(paper: "a4", margin: (x: opt("margin_x", 1.8) * 1cm, y: opt("margin_y", 1.6) * 1cm))
+#set text(font: sys.inputs.at("font", default: "Libertinus Serif"), size: body-size, lang: "en")
+#set par(justify: false, leading: opt("leading", 0.55) * 1em)
 
 #let strip(url) = url.replace(regex("^https://(www\.)?"), "")
 
@@ -20,12 +26,12 @@
   "Projects": ("All projects", "projects/"),
 )
 #show heading.where(level: 2): it => block(above: 1.2em, below: 0.6em)[
-  #upper(it.body)
+  #text(size: heading-size, upper(it.body))
   #let m = more.at(it.body.text, default: none)
   #if m != none {
     let url = site.url.trim("/", at: end) + "/" + m.at(1)
     h(1fr)
-    text(size: 0.9em, weight: "regular")[#m.at(0) (#link(url)[#strip(url).trim("/", at: end)])]
+    text(size: 0.9 * body-size, weight: "regular")[#m.at(0) (#link(url)[#strip(url).trim("/", at: end)])]
   }
   #v(-0.6em)
   #line(length: 100%, stroke: 0.5pt)
@@ -37,7 +43,7 @@
 // Header: looser line spacing than the body.
 #block(below: 1.4em)[
   #set par(leading: 0.85em)
-  #text(size: 20pt, weight: "bold")[#p.name] \
+  #text(size: name-size, weight: "bold")[#p.name] \
   #text(size: 12pt)[#variant.headline] \
   #p.location · #p.work_mode · #p.timezone \
   #link("mailto:" + p.contact.email)[#p.contact.email]#if phone != none [ · #phone (#link("https://wa.me/" + phone.replace(regex("\D"), ""))[WhatsApp])] \
