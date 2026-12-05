@@ -8,7 +8,6 @@ degrees:
     location: Amreli, India
     start: 2004-06
     end: 2006-04
-    subjects: [Advanced statistics, Accounting, Economics]
 
 certifications:
   - id: doeacc-o-level

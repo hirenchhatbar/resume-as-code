@@ -13,7 +13,7 @@ Build the owner's resumes from one source of data. Each resume must be:
 
 - **Honest**: every fact is true and can be checked.
 - **Transparent**: location, work mode, dates and titles are stated plainly.
-- **Simple**: one column, plain words, five pages at most for now (the goal is two).
+- **Simple**: one column, plain words, two pages at most.
 - **Impressive**: strong, specific evidence, never inflated claims.
 
 ## Directory layout
@@ -66,7 +66,8 @@ Zod drops every other field, so private values never reach the website. Keep it 
    `featured: true` and links to an All projects page with every project.
    Project `bullets` list the actual work done. Experience bullets list responsibilities.
 6. Open Source: the owner's own public repos only (`data/open-source.yaml`). Repo `bullets` list
-   the actual work done. A variant selects them with `open_source` (bullet ids). The website shows all.
+   the actual work done. A variant selects them with `open_source` (bullet ids).
+   `open_source: []` hides the section in that PDF. The website shows all.
 7. Education: degrees (`data/education.yaml`)
 8. Certifications (`data/education.yaml`)
 9. Languages (`data/profile.yaml`)
@@ -94,9 +95,15 @@ Not included: hobbies, "about me", chat IDs (Skype etc.), raw IP links.
   `{ id, only: [...] }` to show only the items that matter for the role, most relevant first.
 - Show only the languages and frameworks of the stacks that the headline names. A single-stack
   role (for example Golang or PHP) shows no other stack (no PHP or Symfony on a Golang resume).
+- The stack rule applies to bullets too. A bullet whose text names a language or framework
+  outside the headline stacks shows in no variant for that role (no TypeScript `rcp-bff` on a
+  Golang resume, no Go `rcp-email-2fa` on a PHP resume).
+- To cut bullets (experience, projects, open source), select by relevance to the role, never
+  by position. Keep the bullets that show the role's stack and work. Remove off-stack, generic
+  and filler bullets first. Never keep "the first N".
 - Shared groups appear in full in every variant, in this order: `ai`, `ai-apps`, then the
-  role groups, then `data`, `caching`, `devops`, `practices`, `environment`. Write each as a
-  bare id (no `only`).
+  role groups, then `data`, `caching`, `devops`, `practices`. Write each as a bare id
+  (no `only`). The `environment` group shows on the website only, never in a PDF.
 - Role groups (`programming`, `backend`, `frontend`, `testing`) change per role. Add only
   the ones that support the role, and filter their items with `only`.
 - The AI groups come first in every variant and on the website, in this order: AI-Assisted
@@ -135,11 +142,15 @@ Not included: hobbies, "about me", chat IDs (Skype etc.), raw IP links.
   parentheses, without `https://` or `www.`: `cade (github.com/hirenchhatbar/cade)`. The PDF
   and the website use the same form. Exception: contact links in the header (`links` in
   `data/profile.yaml`) show the bare link only, for example `github.com/hirenchhatbar`.
+- The Professional Experience and Projects headings in the PDF link, on the same line at the
+  right, to the website pages with the full lists: `All experience (<site>/experience)` and
+  `All projects (<site>/projects)`. `<site>` is the `Website` entry in `links`. The heading
+  text stays standard (ATS). The PDF is a selection; these links show where the rest is.
 - Dates as `Mon YYYY – Mon YYYY` or `Mon YYYY – Present`. Title on its own line, then
   `Company, City, Country | dates`.
 - Phone in international format. File name: `<First>-<Last>-<Role>.pdf` (the Makefile
   builds it from `name` in `data/profile.yaml` and the variant file name).
-- Five pages at most for every variant, for now (the goal is two). `resume/template.typ` fails the build on a sixth page.
+- Two pages at most for every variant. `resume/template.typ` fails the build on a third page.
   To fit, remove or shorten bullets, projects or skills in the variant. Never shrink the font,
   margins or spacing to fit.
 
