@@ -39,9 +39,9 @@ Typst 0.15.1 (`ghcr.io/typst/typst:0.15.1`) run in containers.
 make help                       # list targets
 make resume                     # build every variant into resume/out/
 make resume V=<variant>         # build one variant (file name in resume/variants/, no .yaml)
-make resume FONT="Inter"        # use a font from resume/fonts/ (Inter, IBM Plex Sans, Source Sans 3)
-make resume SIZE=10             # body font size in pt (default 10.5)
-make resume NAME_SIZE=24 HEADING_SIZE=12 LEADING=0.65 MARGIN_X=1.0 MARGIN_Y=1.0  # name, heading size in pt; line gap in em; margins in cm
+make resume FONT="Source Sans 3" # font from resume/fonts/ (default Inter; also IBM Plex Sans)
+make resume SIZE=10.5           # body font size in pt (default 10)
+make resume NAME_SIZE=24 HEADING_SIZE=12 LEADING=0.65 MARGIN_X=1.0 MARGIN_Y=1.0  # the defaults: name, heading size in pt; line gap in em; margins in cm
 make resume-watch V=<variant>   # rebuild one PDF on save
 make install                    # install site dependencies
 make dev                        # dev server on http://localhost:4321
@@ -153,7 +153,7 @@ Not included: hobbies, "about me", chat IDs (Skype etc.), raw IP links.
   builds it from `name` in `data/profile.yaml` and the variant file name).
 - Two pages at most for every variant. `resume/template.typ` fails the build on a third page.
   To fit, remove or shorten bullets, projects or skills in the variant. Never shrink the font,
-  margins or spacing to fit.
+  margins or spacing below the Makefile defaults to fit.
 
 ### Data and privacy
 - Every data file has a schema, and every edit must pass `make validate`.

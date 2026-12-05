@@ -10,11 +10,20 @@ NODE := docker run --rm $(TTY) --init --user $(shell id -u):$(shell id -g) -e HO
 TYPST_IMAGE := ghcr.io/typst/typst:0.15.1
 TYPST := docker run --rm $(TTY) --init --user $(shell id -u):$(shell id -g) \
 	-v $(CURDIR):/app -w /app $(TYPST_IMAGE)
-# FONT: font family from resume/fonts/ (for example FONT="IBM Plex Sans"). Empty: Typst default.
-# SIZE: body font size in pt (for example SIZE=10). Empty: 10.5.
-# NAME_SIZE: name size in pt. Empty: 20. HEADING_SIZE: section heading size in pt. Empty: body size.
-# LEADING: gap between lines in em (0.55 is about 1.0x line spacing, 0.65 about 1.15x, 0.78 about 1.25x). Empty: 0.55.
-# MARGIN_X, MARGIN_Y: page margins in cm. Empty: 1.8 and 1.6.
+# Resume style. Override on the command line or in .env (for example make resume SIZE=10.5).
+# An empty value uses the template default (Libertinus Serif, 10.5, 20, body size, 0.55, 1.8, 1.6).
+# FONT: font family from resume/fonts/ (Inter, IBM Plex Sans, Source Sans 3).
+FONT ?= Inter
+# SIZE: body font size in pt.
+SIZE ?= 10
+# NAME_SIZE: name size in pt. HEADING_SIZE: section heading size in pt.
+NAME_SIZE ?= 24
+HEADING_SIZE ?= 12
+# LEADING: gap between lines in em (0.55 is about 1.0x line spacing, 0.65 about 1.15x, 0.78 about 1.25x).
+LEADING ?= 0.65
+# MARGIN_X, MARGIN_Y: page margins in cm.
+MARGIN_X ?= 1.0
+MARGIN_Y ?= 1.0
 TYPST_INPUTS := --font-path /app/resume/fonts $(if $(PHONE),--input "phone=$(PHONE)") $(if $(FONT),--input "font=$(FONT)") $(if $(SIZE),--input "size=$(SIZE)") \
 	$(if $(NAME_SIZE),--input "name_size=$(NAME_SIZE)") $(if $(HEADING_SIZE),--input "heading_size=$(HEADING_SIZE)") $(if $(LEADING),--input "leading=$(LEADING)") \
 	$(if $(MARGIN_X),--input "margin_x=$(MARGIN_X)") $(if $(MARGIN_Y),--input "margin_y=$(MARGIN_Y)")
