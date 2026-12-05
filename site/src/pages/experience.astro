@@ -19,6 +19,6 @@ const description = `All ${jobs.length} jobs of ${p.name}, ${p.tagline.toLowerCa
   <h1>All experience</h1>
 
   <section>
-    {jobs.map((j) => <Job job={j} level={2} />)}
+    {jobs.map((j, i) => <Job job={j} level={2} expanded={i < 3} />)}
   </section>
 </Base>

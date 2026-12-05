@@ -3,14 +3,14 @@
 import type { CollectionEntry } from 'astro:content';
 import { fmt } from '../lib/date';
 
-const { job: j, level = 3 } = Astro.props as { job: CollectionEntry<'experience'>; level?: 2 | 3 };
+const { job: j, level = 3, expanded = j.data.expanded } = Astro.props as { job: CollectionEntry<'experience'>; level?: 2 | 3; expanded?: boolean };
 // Title and role headings sit one level below the page section heading.
 const H = `h${level}` as 'h2' | 'h3';
 const H2 = `h${level + 1}` as 'h3' | 'h4';
 ---
 
 <article>
-  <details open={j.data.expanded}>
+  <details open={expanded}>
     <summary>
       {j.data.roles.map((r) => (
         <>

@@ -13,6 +13,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 const groups = jobs
   .map((j) => ({ company: j.data.company, items: projects.filter((x) => x.data.job.id === j.id) }))
   .filter((g) => g.items.length > 0);
+// The first 3 projects on the page open; the rest stay closed.
+const open = groups.flatMap((g) => g.items).slice(0, 3);
 const companies = groups.map((g) => g.company);
 const list = companies.length > 1 ? `${companies.slice(0, -1).join(', ')} and ${companies.at(-1)}` : companies[0];
 
@@ -28,7 +30,7 @@ const description = `All ${projects.length} employer projects by ${p.name}, ${p.
   {groups.map((g) => (
     <section>
       <h2>{g.company}</h2>
-      {g.items.map((x) => <Entry name={x.data.name} description={x.data.description} bullets={x.data.bullets} stack={x.data.stack} expanded={x.data.expanded} />)}
+      {g.items.map((x) => <Entry name={x.data.name} description={x.data.description} bullets={x.data.bullets} stack={x.data.stack} expanded={open.includes(x)} />)}
     </section>
   ))}
 </Base>

@@ -9,8 +9,8 @@ light and dark theme. It reads `../data` through `src/content.config.ts`.
 src/content.config.ts   Collections + zod schemas. Lists only the fields the site may show.
 src/layouts/Base.astro  Shared <head> (all SEO tags), theme toggle, global styles.
 src/pages/index.astro   Home page. Builds title, description and JSON-LD from data.
-src/pages/projects.astro All projects page: every project, grouped by employer.
-src/pages/experience.astro All experience page: every job. The home page shows the first 3.
+src/pages/projects.astro All projects page: every project, grouped by employer. The first 3 open.
+src/pages/experience.astro All experience page: every job, the first 3 open. The home page shows the first 3.
 src/components/Header.astro Shared page header (name, location, tagline, work mode, date).
                         Every page uses it. Sub-pages pass `page` for a breadcrumb to home.
 src/components/Entry.astro One project or repo. A <details> toggle (arrow) opens description and stack.
