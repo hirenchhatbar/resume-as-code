@@ -28,6 +28,6 @@ experience:
   - op-security
   - wg-integrations
 projects:
-  - { id: rcp, only: [TypeScript, Node.js, GraphQL, gRPC, PHP, Slim, Go, PostgreSQL, RabbitMQ, Redis, OTP Engine, Mailjet, Mailcow, Elasticsearch], bullets: [rcp-bff, rcp-email-2fa, rcp-ssl-lifetime, rcp-mailjet] }
+  - { id: rcp, only: [PHP, Slim, Symfony, Go, TypeScript, Node.js, GraphQL, gRPC, PostgreSQL, RabbitMQ, Redis, OTP Engine, Mailjet, Mailcow, Elasticsearch], bullets: [rcp-bff, rcp-email-2fa, rcp-ssl-lifetime, rcp-mailjet] }
   - { id: job-management-saas, bullets: [jm-saas, jm-acl, jm-notifications] }
 open_source: [cade-daemon, cade-attention]

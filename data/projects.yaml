@@ -12,7 +12,7 @@ projects:
     name: Reseller Control Panel (RCP)
     job: openprovider
     description: Control panel where thousands of resellers manage domains, DNS, SSL and email.
-    stack: [TypeScript, Node.js, GraphQL, gRPC, React, PHP, Slim, Go, gRPC-Gateway, PostgreSQL, RabbitMQ, SQLBoiler, GORM, Redis, HubSpot CRM, MCP, Playwright, OTP Engine, Mailjet, Mailcow, Vitest, Satis, Elasticsearch]
+    stack: [PHP, Slim, Symfony, Go, TypeScript, Node.js, GraphQL, gRPC, React, gRPC-Gateway, PostgreSQL, RabbitMQ, GORM, Redis, HubSpot CRM, MCP, Playwright, OTP Engine, Mailjet, Mailcow, Vitest, Satis, Elasticsearch]
     bullets:
       - id: rcp-bff
         text: Designed and built the TypeScript GraphQL BFF (Node.js) for the RCP revamp, with a layered design (downstream, business logic, GraphQL) that joins various downstream services (gRPC, REST, Elasticsearch). Added TypeScript to the shared contracts and built the onboarding and domain registration APIs.

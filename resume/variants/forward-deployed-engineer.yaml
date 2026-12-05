@@ -28,6 +28,6 @@ experience:
   - op-security
   - wg-design
 projects:
-  - { id: rcp, only: [TypeScript, Node.js, GraphQL, gRPC, PHP, Go, RabbitMQ, HubSpot CRM, OTP Engine, Mailjet, Satis, Elasticsearch], bullets: [rcp-bff, rcp-mailjet, rcp-email-2fa, rcp-email-verification, rcp-gst-validation] }
+  - { id: rcp, only: [PHP, Symfony, Go, TypeScript, Node.js, GraphQL, gRPC, RabbitMQ, HubSpot CRM, OTP Engine, Mailjet, Satis, Elasticsearch], bullets: [rcp-bff, rcp-mailjet, rcp-email-2fa, rcp-email-verification, rcp-gst-validation] }
   - { id: job-management-saas, bullets: [jm-saas, jm-acl, jm-notifications] }
 open_source: [cade-attention, cade-review-panes]

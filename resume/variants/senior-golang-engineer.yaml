@@ -24,5 +24,5 @@ experience:
   - op-security
   - op-quality
 projects:
-  - { id: rcp, only: [Go, gRPC, gRPC-Gateway, PostgreSQL, RabbitMQ, SQLBoiler, GORM, Redis, HubSpot CRM], bullets: [rcp-email-2fa, rcp-email-verification] }
+  - { id: rcp, only: [Go, gRPC, gRPC-Gateway, PostgreSQL, RabbitMQ, GORM, Redis, HubSpot CRM], bullets: [rcp-email-2fa, rcp-email-verification] }
 open_source: [cade-daemon, cade-attention, cade-build]

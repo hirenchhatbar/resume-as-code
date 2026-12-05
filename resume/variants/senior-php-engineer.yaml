@@ -26,6 +26,6 @@ experience:
   - am-platform
   - op-apis
 projects:
-  - { id: rcp, only: [PHP, Slim], bullets: [rcp-ssl-lifetime, rcp-mailjet, rcp-mailbox-quota, rcp-plesk-els, rcp-gst-validation] }
+  - { id: rcp, only: [PHP, Slim, Symfony], bullets: [rcp-ssl-lifetime, rcp-mailjet, rcp-mailbox-quota, rcp-plesk-els, rcp-gst-validation] }
   - { id: job-management-saas, bullets: [jm-saas, jm-acl, jm-notifications] }
 open_source: [cade-daemon, cade-attention, cade-review-panes]
